@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react'
-import { Button } from './components/ui/button'
+import { useEffect } from 'react';
+import HeroSection from './components/HeroSection'
+import Footer from './components/Footer'
 
 function App() {
-   const [message, setMessage] = useState('')
-
    useEffect(() => {
-      fetch('/test/hello')
-         .then((res) => res.json())
-         .then((data) => setMessage(data.message))
-   }, [])
+      // Check for saved theme preference
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+         document.documentElement.classList.add('dark');
+      }
+   }, []);
+
    return (
-      <div className="p-4">
-         <p className="font-bold text-3xl">{message}</p>
-         <Button>Click me</Button>
+      <div className="bg-white dark:bg-gray-900 transition-colors duration-200">
+         <HeroSection />
+         <Footer />
       </div>
    )
 }
