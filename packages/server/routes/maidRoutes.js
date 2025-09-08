@@ -1,0 +1,19 @@
+import express from 'express'
+import {
+   registerMaid,
+   getMaids,
+   updateMaidStatus,
+} from '../controllers/maidController.js'
+
+const router = express.Router()
+
+// Route for maid registration
+router.post('/register', registerMaid)
+
+// Route to get all maids (admin access)
+router.get('/', getMaids)
+
+// Route to update maid status (admin access)
+router.put('/:id', updateMaidStatus)
+
+export default router
