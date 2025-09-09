@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import BookNowModal from './BookNowModal'
 
 // Navigation Menu Component
 function NavMenu() {
@@ -16,28 +17,36 @@ function NavMenu() {
       }
    }
 
-   const NavItem = ({ to, sectionId, children, isActive = false }) => {
+   const NavItem = ({ to, sectionId, children, isActive = false, cta = false }) => {
       const baseClasses =
-         'relative group hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200'
-      const activeClasses = isActive ? 'text-blue-600 dark:text-blue-400' : ''
+         'relative group transition-colors duration-200'
+      const colorClasses = 'hover:text-blue-600 dark:hover:text-blue-400'
+      const ctaClasses = cta
+         ? 'px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg hover:scale-105'
+         : ''
+      const combinedClasses = `${baseClasses} ${colorClasses} ${ctaClasses} ${isActive ? 'text-blue-600 dark:text-blue-400' : ''}`
 
       if (isHomePage && sectionId) {
          return (
             <a
                href={`#${sectionId}`}
-               className={`${baseClasses} ${activeClasses}`}
+               className={combinedClasses}
                onClick={(e) => handleNavClick(sectionId, e)}
             >
                {children}
-               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+               {!cta && (
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+               )}
             </a>
          )
       }
 
       return (
-         <Link to={to} className={`${baseClasses} ${activeClasses}`}>
+         <Link to={to} className={combinedClasses}>
             {children}
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            {!cta && (
+               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            )}
          </Link>
       )
    }
@@ -80,6 +89,7 @@ function NavMenu() {
          <NavItem
             to="/register-maid"
             isActive={location.pathname === '/register-maid'}
+            cta
          >
             Register as Maid
          </NavItem>
@@ -90,6 +100,7 @@ function NavMenu() {
 export default function Navbar() {
    const [isDarkMode, setIsDarkMode] = useState(false)
    const location = useLocation()
+   const [isBookOpen, setIsBookOpen] = useState(false)
 
    useEffect(() => {
       // Check for saved theme preference or default to light mode
@@ -116,6 +127,7 @@ export default function Navbar() {
    }
 
    return (
+      <>
       <nav className="flex items-center justify-between px-4 md:px-10 py-5 shadow-lg bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm sticky top-0 z-50">
          {/* Logo and Book Now Button */}
          <div className="flex items-center gap-2 md:gap-6">
@@ -128,15 +140,11 @@ export default function Navbar() {
 
             {/* Book Now Button - Hidden on mobile */}
             <Link
-               to="/#contact"
+               to="#"
                className="hidden md:block px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200 transform"
                onClick={(e) => {
-                  if (location.pathname === '/') {
-                     e.preventDefault()
-                     document
-                        .getElementById('contact')
-                        ?.scrollIntoView({ behavior: 'smooth' })
-                  }
+                  e.preventDefault()
+                  setIsBookOpen(true)
                }}
             >
                Book Now
@@ -150,15 +158,11 @@ export default function Navbar() {
 
             {/* Mobile Book Now Button */}
             <Link
-               to="/#contact"
+               to="#"
                className="md:hidden px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-sm hover:shadow-lg hover:scale-105 transition-all duration-200 transform"
                onClick={(e) => {
-                  if (location.pathname === '/') {
-                     e.preventDefault()
-                     document
-                        .getElementById('contact')
-                        ?.scrollIntoView({ behavior: 'smooth' })
-                  }
+                  e.preventDefault()
+                  setIsBookOpen(true)
                }}
             >
                Book Now
@@ -204,5 +208,7 @@ export default function Navbar() {
             </button>
          </div>
       </nav>
+      <BookNowModal isOpen={isBookOpen} onClose={() => setIsBookOpen(false)} />
+      </>
    )
 }
