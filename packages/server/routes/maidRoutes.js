@@ -7,7 +7,7 @@ import {
 
 const router = express.Router()
 
-// Route for maid registration
+// Route for maid registration (matches client: POST /api/maids/register)
 router.post('/register', registerMaid)
 
 // Route to get all maids (admin access)

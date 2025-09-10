@@ -10,6 +10,8 @@ function NavMenu() {
    const handleNavClick = (sectionId, e) => {
       if (isHomePage) {
          e.preventDefault()
+         // Update URL with hash
+         window.history.pushState(null, '', `#${sectionId}`)
          const element = document.getElementById(sectionId)
          if (element) {
             element.scrollIntoView({ behavior: 'smooth' })
@@ -57,7 +59,7 @@ function NavMenu() {
             Home
          </NavItem>
          <NavItem
-            to="/"
+            to="/#services"
             sectionId="services"
             isActive={
                location.pathname === '/' && location.hash === '#services'

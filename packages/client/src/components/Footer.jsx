@@ -95,6 +95,12 @@ export default function Footer() {
                      <li>
                         <a
                            href="#contact"
+                           onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById('contact')?.scrollIntoView({
+                                 behavior: 'smooth'
+                              });
+                           }}
                            className="text-gray-300 hover:text-white transition-colors duration-200"
                         >
                            Contact Us
@@ -110,7 +116,7 @@ export default function Footer() {
                      </li>
                      <li>
                         <a
-                           href="#"
+                           href="#service"
                            className="text-gray-300 hover:text-white transition-colors duration-200"
                         >
                            Services
@@ -126,7 +132,7 @@ export default function Footer() {
                      </li>
                      <li>
                         <a
-                           href="#"
+                           href="#booknow"
                            className="text-gray-300 hover:text-white transition-colors duration-200"
                         >
                            Book Now
@@ -135,142 +141,142 @@ export default function Footer() {
                   </ul>
                </div>
 
-               {/* Services */}
-               <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-white">
-                     Our Services
-                  </h3>
-                  <ul className="space-y-2">
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Regular Cleaning
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Deep Cleaning
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Kitchen Cleaning
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Bathroom Cleaning
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Office Cleaning
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#"
-                           className="text-gray-300 hover:text-white transition-colors duration-200"
-                        >
-                           Post-Construction
-                        </a>
-                     </li>
-                  </ul>
+         {/* Services */}
+         <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-white">
+               Our Services
+            </h3>
+            <ul className="space-y-2">
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Regular Cleaning
+                  </a>
+               </li>
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Deep Cleaning
+                  </a>
+               </li>
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Kitchen Cleaning
+                  </a>
+               </li>
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Bathroom Cleaning
+                  </a>
+               </li>
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Office Cleaning
+                  </a>
+               </li>
+               <li>
+                  <a
+                     href="#"
+                     className="text-gray-300 hover:text-white transition-colors duration-200"
+                  >
+                     Post-Construction
+                  </a>
+               </li>
+            </ul>
+         </div>
+
+         {/* Contact Info */}
+         <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-white">
+               Contact Info
+            </h3>
+            <div className="space-y-3">
+               <div className="flex items-start gap-3">
+                  <svg
+                     className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24"
+                  >
+                     <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                     />
+                  </svg>
+                  <div>
+                     <p className="text-gray-300">+91 98765 43210</p>
+                     <p className="text-gray-300">+91 87654 32109</p>
+                  </div>
                </div>
 
-               {/* Contact Info */}
-               <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-white">
-                     Contact Info
-                  </h3>
-                  <div className="space-y-3">
-                     <div className="flex items-start gap-3">
-                        <svg
-                           className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
-                           fill="none"
-                           stroke="currentColor"
-                           viewBox="0 0 24 24"
-                        >
-                           <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                           />
-                        </svg>
-                        <div>
-                           <p className="text-gray-300">+91 98765 43210</p>
-                           <p className="text-gray-300">+91 87654 32109</p>
-                        </div>
-                     </div>
+               <div className="flex items-start gap-3">
+                  <svg
+                     className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24"
+                  >
+                     <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                     />
+                  </svg>
+                  <div>
+                     <p className="text-gray-300">
+                        info@dreamcleaners.com
+                     </p>
+                     <p className="text-gray-300">
+                        support@dreamcleaners.com
+                     </p>
+                  </div>
+               </div>
 
-                     <div className="flex items-start gap-3">
-                        <svg
-                           className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
-                           fill="none"
-                           stroke="currentColor"
-                           viewBox="0 0 24 24"
-                        >
-                           <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                           />
-                        </svg>
-                        <div>
-                           <p className="text-gray-300">
-                              info@dreamcleaners.com
-                           </p>
-                           <p className="text-gray-300">
-                              support@dreamcleaners.com
-                           </p>
-                        </div>
-                     </div>
-
-                     <div className="flex items-start gap-3">
-                        <svg
-                           className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
-                           fill="none"
-                           stroke="currentColor"
-                           viewBox="0 0 24 24"
-                        >
-                           <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                           />
-                           <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                           />
-                        </svg>
-                        <div>
-                           <p className="text-gray-300">123 Business Park</p>
-                           <p className="text-gray-300">Andheri West, Mumbai</p>
-                           <p className="text-gray-300">Maharashtra 400058</p>
-                        </div>
-                     </div>
+               <div className="flex items-start gap-3">
+                  <svg
+                     className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24"
+                  >
+                     <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                     />
+                     <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                     />
+                  </svg>
+                  <div>
+                     <p className="text-gray-300">123 Business Park</p>
+                     <p className="text-gray-300">Andheri West, Mumbai</p>
+                     <p className="text-gray-300">Maharashtra 400058</p>
                   </div>
                </div>
             </div>
+         </div>
+         </div>
          </div>
 
          {/* Bottom Footer */}
