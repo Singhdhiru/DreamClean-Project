@@ -345,7 +345,7 @@ export default function RegisterMaid() {
       setIsSubmitting(true)
 
       try {
-         const response = await fetch('http://localhost:3000/api/maids/register', {
+         const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/maids/register`, {
             method: 'POST',
             headers: {
                'Content-Type': 'application/json',
@@ -385,7 +385,7 @@ export default function RegisterMaid() {
    return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
          <Navbar />
-         
+
          {/* Floating background elements */}
          <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
@@ -482,8 +482,8 @@ export default function RegisterMaid() {
                               value={formData.name}
                               onChange={(e) => updateField('name', e.target.value)}
                               className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
-                                 ${errors.name 
-                                    ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                 ${errors.name
+                                    ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                     : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                  } 
                                  dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -522,8 +522,8 @@ export default function RegisterMaid() {
                                  )
                               }
                               className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
-                                 ${errors.phone 
-                                    ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                 ${errors.phone
+                                    ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                     : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                  } 
                                  dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -557,8 +557,8 @@ export default function RegisterMaid() {
                                  value={formData.email}
                                  onChange={(e) => updateField('email', e.target.value)}
                                  className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
-                                    ${errors.email 
-                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                    ${errors.email
+                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                        : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                     } 
                                     dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -596,8 +596,8 @@ export default function RegisterMaid() {
                                     )
                                  }
                                  className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
-                                    ${errors.aadharNumber 
-                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                    ${errors.aadharNumber
+                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                        : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                     } 
                                     dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -638,8 +638,8 @@ export default function RegisterMaid() {
                                     )
                                  }
                                  className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm
-                                    ${errors.pincode 
-                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                    ${errors.pincode
+                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                        : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                     } 
                                     dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -671,8 +671,8 @@ export default function RegisterMaid() {
                                  value={formData.locality}
                                  onChange={(e) => updateField('locality', e.target.value)}
                                  className={`w-full px-6 py-4 text-lg border-2 rounded-2xl transition-all duration-300 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm appearance-none cursor-pointer
-                                    ${errors.locality 
-                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200' 
+                                    ${errors.locality
+                                       ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
                                        : 'border-gray-200 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-200 hover:border-gray-300'
                                     } 
                                     dark:text-white focus:ring-4 focus:outline-none shadow-sm hover:shadow-md`}
@@ -710,7 +710,7 @@ export default function RegisterMaid() {
                         >
                            {/* Animated background */}
                            <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-emerald-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                           
+
                            {/* Button content */}
                            <div className="relative flex items-center justify-center">
                               {isSubmitting ? (

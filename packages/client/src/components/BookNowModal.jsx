@@ -6,6 +6,7 @@ const SERVICES = [
     'Cook',
     'Babysitter',
     'Elderly Care',
+    'Japa Maid'
 ]
 
 const LOCALITIES = [
@@ -125,7 +126,7 @@ export default function BookNowModal({ isOpen, onClose }) {
                 }
             }
 
-            const response = await fetch('http://localhost:3000/api/bookings', {
+            const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/bookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
