@@ -9,7 +9,7 @@ import bookingRoutes from './routes/bookingRoutes.js'
 dotenv.config()
 
 const app = express()
-const PORT = process.env.PORT || 3000
+const PORT = Number(process.env.PORT) || 3000
 
 // Connect to MongoDB
 connectDB()
@@ -30,6 +30,6 @@ app.get('/test/hello', (req: Request, res: Response) => {
 app.use('/api/maids', maidRoutes)
 app.use('/api/bookings', bookingRoutes)
 
-app.listen(PORT, () => {
-   console.log(`Express server running on http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+   console.log(`Server listening on port ${PORT}`)
 })

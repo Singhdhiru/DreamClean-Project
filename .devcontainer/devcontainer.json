@@ -1,0 +1,13 @@
+{
+   "name": "Heir-Maids Dev",
+   "dockerComposeFile": ["../docker-compose.yml"],
+   "service": "heirmaids",
+   "workspaceFolder": "/app",
+   "settings": {
+      "terminal.integrated.defaultProfile.linux": "bash"
+   },
+   "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"],
+   "postCreateCommand": "bun install",
+   "remoteUser": "root",
+   "forwardPorts": [3000, 5173]
+}

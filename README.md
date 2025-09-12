@@ -1,30 +1,45 @@
 # Heir-Maids
 
+## Pre-Production Steps
+
+Before deploying to production, ensure you:
+
+1. Run comprehensive tests on the integrated codebase
+2. Verify all environment variables are properly configured
+3. Check that API endpoints are secured appropriately
+4. Perform a final code review with both frontend and backend teams
+5. Follow the steps in `PRE_PRODUCTION_CHECKLIST.md` to remove sensitive information
+
 ## Getting Started (Clone & Run on another computer)
 
 1. Install Bun
+
 ```bash
 curl -fsSL https://bun.sh/install | bash
 # restart terminal or follow on-screen instructions to add Bun to PATH
 ```
 
 2. Clone the repository
+
 ```bash
 git clone <YOUR_REPO_URL>
 cd Heir-Maids
 ```
 
 3. Install dependencies (root + workspaces)
+
 ```bash
 bun install
 ```
 
 4. Start development (runs server and client together)
+
 ```bash
 bun run dev
 ```
 
 5. Open the app
+
 - Client: http://localhost:5173
 - API: http://localhost:3000 (example endpoint: `/test/hello`)
 
@@ -51,6 +66,7 @@ bun run dev
 ```
 
 ## Notes
+
 - Bun automatically loads `.env` files. Place environment variables in `packages/server/.env` as needed.
 - If Git via SSH shows `Permission denied (publickey)`, either add your SSH key to GitHub or switch the remote to HTTPS.
 
