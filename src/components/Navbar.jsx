@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import BookNowModal from "./BookNowModal";
-
+// changes
 // -------------------- NavMenu --------------------
 function NavMenu({ isMobile = false, onLinkClick }) {
   const location = useLocation();
