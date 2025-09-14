@@ -5,7 +5,9 @@
    "private": true,
    "scripts": {
       "dev": "bun run index.ts",
-      "format": "prettier --write ."
+      "format": "prettier --write .",
+      "prepare-prod": "bun run scripts/prepare-production.js",
+      "deploy": "bash scripts/deploy.sh"
    },
    "devDependencies": {
       "@types/bun": "latest",
