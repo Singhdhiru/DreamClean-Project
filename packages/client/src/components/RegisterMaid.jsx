@@ -285,20 +285,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from './Navbar'
+import config from '../config/env.js'
 
-const LOCALITIES = [
-   'Andheri West',
-   'Andheri East',
-   'Bandra',
-   'Borivali',
-   'Dadar',
-   'Goregaon',
-   'Juhu',
-   'Kandivali',
-   'Malad',
-   'Powai',
-   'Vile Parle',
-]
+// Get localities from environment configuration
+const LOCALITIES = config.services.localities
 
 export default function RegisterMaid() {
    const [formData, setFormData] = useState({
@@ -325,13 +315,13 @@ export default function RegisterMaid() {
    const validate = () => {
       const nextErrors = {}
       if (!formData.name.trim()) nextErrors.name = 'Name is required'
-      if (!/^\d{10}$/.test(formData.phone))
+      if (!config.validation.phone.test(formData.phone))
          nextErrors.phone = 'Enter 10-digit phone number'
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      if (!config.validation.email.test(formData.email))
          nextErrors.email = 'Valid email required'
-      if (!/^\d{12}$/.test(formData.aadharNumber))
+      if (!config.validation.aadhar.test(formData.aadharNumber))
          nextErrors.aadharNumber = 'Enter 12-digit Aadhar number'
-      if (!/^\d{6}$/.test(formData.pincode))
+      if (!config.validation.pincode.test(formData.pincode))
          nextErrors.pincode = 'Enter 6-digit pincode'
       if (!formData.locality) nextErrors.locality = 'Select a locality'
       setErrors(nextErrors)
@@ -345,7 +335,7 @@ export default function RegisterMaid() {
       setIsSubmitting(true)
 
       try {
-         const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/maids/register`, {
+         const response = await fetch(`${config.api.baseUrl}/api/maids/register`, {
             method: 'POST',
             headers: {
                'Content-Type': 'application/json',

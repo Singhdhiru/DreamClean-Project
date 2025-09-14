@@ -55,53 +55,13 @@
 //       </section>
 //    )
 // }
-import { useState } from 'react';
+import { useState } from 'react'
+import { faqData } from '../data/servicesData.js'
 
 export default function FAQ() {
-   const [openIndex, setOpenIndex] = useState(null);
+   const [openIndex, setOpenIndex] = useState(null)
 
-   const faqs = [
-      {
-         q: 'How do I book a service?',
-         a: 'Booking is simple and quick! Click the "Book Now" button on our homepage, select your desired service (house cleaning, deep cleaning, or maintenance), choose your preferred date and time slot, and confirm your booking. You\'ll receive an instant confirmation via SMS and email with all the details.',
-         icon: '📅'
-      },
-      {
-         q: 'Are your maids verified and trained?',
-         a: 'Absolutely! Every team member undergoes a comprehensive 3-step verification process including background checks, identity verification, and reference checks. They also complete our specialized training program covering cleaning techniques, safety protocols, and customer service standards before their first assignment.',
-         icon: '✅'
-      },
-      {
-         q: 'What areas do you serve?',
-         a: 'We proudly serve all major areas across Mumbai including South Mumbai, Central Mumbai, Western Suburbs (Bandra to Borivali), Eastern Suburbs (Chembur to Thane), and Navi Mumbai. We also cover nearby pincodes within a 25km radius. Check our service area map for specific locations.',
-         icon: '📍'
-      },
-      {
-         q: 'What if I need to reschedule or cancel?',
-         a: 'We understand plans change! You can reschedule or cancel your appointment up to 24 hours before the scheduled time without any charges. For same-day changes, a small convenience fee may apply. Use our mobile app or call our support team for instant modifications.',
-         icon: '🔄'
-      },
-      {
-         q: 'What cleaning supplies do you use?',
-         a: 'We use only eco-friendly, non-toxic cleaning products that are safe for your family and pets. Our supplies are included in the service cost. If you have specific product preferences or allergies, just let us know during booking and we\'ll accommodate your needs.',
-         icon: '🧽'
-      },
-      {
-         q: 'How much does the service cost?',
-         a: 'Our pricing is transparent and competitive, starting from ₹299 for basic cleaning. Costs vary based on home size, service type, and frequency. Regular customers enjoy up to 20% discounts. Get an instant quote on our website by entering your requirements.',
-         icon: '💰'
-      },
-      {
-         q: 'What if I\'m not satisfied with the service?',
-         a: 'Your satisfaction is our priority! We offer a 100% satisfaction guarantee. If you\'re not completely happy with our service, we\'ll return within 24 hours to make it right at no extra cost. You can also rate and review each service through our app.',
-         icon: '⭐'
-      },
-      {
-         q: 'Do I need to be home during the service?',
-         a: 'While we recommend being present for the first service, it\'s not mandatory for regular cleanings. Many customers provide access instructions for our trusted team. We\'ll send you before and after photos, and you can track progress through our real-time updates.',
-         icon: '🏠'
-      }
-   ];
+   const faqs = faqData
 
    const toggleFAQ = (index) => {
       setOpenIndex(openIndex === index ? null : index);
@@ -146,9 +106,8 @@ export default function FAQ() {
                                  {item.q}
                               </h3>
                            </div>
-                           <div className={`flex-shrink-0 transform transition-transform duration-300 ${
-                              openIndex === idx ? 'rotate-180' : ''
-                           }`}>
+                           <div className={`flex-shrink-0 transform transition-transform duration-300 ${openIndex === idx ? 'rotate-180' : ''
+                              }`}>
                               <svg
                                  className="w-6 h-6 text-blue-600 dark:text-blue-400"
                                  fill="none"
@@ -165,10 +124,9 @@ export default function FAQ() {
                            </div>
                         </div>
                      </button>
-                     
-                     <div className={`overflow-hidden transition-all duration-300 ${
-                        openIndex === idx ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                     }`}>
+
+                     <div className={`overflow-hidden transition-all duration-300 ${openIndex === idx ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                        }`}>
                         <div className="px-6 md:px-8 pb-6 md:pb-8">
                            <div className="ml-14 pt-2 border-l-2 border-blue-100 dark:border-blue-900/30 pl-6">
                               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">

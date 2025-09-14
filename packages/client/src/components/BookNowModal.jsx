@@ -1,51 +1,13 @@
 import { useState, useMemo } from 'react'
+import config from '../config/env.js'
 
-const SERVICES = [
-    'Full-Time Maid',
-    'Part-Time Maid',
-    'Cook',
-    'Babysitter',
-    'Elderly Care',
-    'Japa Maid'
-]
+// Get data from environment configuration
+const SERVICES = config.services.availableServices
+const LOCALITIES = config.services.localities
+const TIMINGS = config.services.timings
 
-const LOCALITIES = [
-    'Andheri West',
-    'Andheri East',
-    'Bandra',
-    'Borivali',
-    'Dadar',
-    'Goregaon',
-    'Juhu',
-    'Kandivali',
-    'Malad',
-    'Powai',
-    'Vile Parle',
-]
-
-const TIMINGS = ['8', '10', '12']
-
-// Salary options based on timing
-const SALARY_OPTIONS = {
-    '8': [
-        { value: 8000, label: '₹8,000' },
-        { value: 10000, label: '₹10,000' },
-        { value: 12000, label: '₹12,000' },
-        { value: 15000, label: '₹15,000' },
-    ],
-    '10': [
-        { value: 12000, label: '₹12,000' },
-        { value: 15000, label: '₹15,000' },
-        { value: 18000, label: '₹18,000' },
-        { value: 20000, label: '₹20,000' },
-    ],
-    '12': [
-        { value: 15000, label: '₹15,000' },
-        { value: 18000, label: '₹18,000' },
-        { value: 22000, label: '₹22,000' },
-        { value: 25000, label: '₹25,000' },
-    ],
-}
+// Salary options based on timing from environment
+const SALARY_OPTIONS = config.pricing
 
 export default function BookNowModal({ isOpen, onClose }) {
     const [step, setStep] = useState(1)
@@ -54,7 +16,7 @@ export default function BookNowModal({ isOpen, onClose }) {
         name: '',
         phone: '',
         email: '',
-        city: 'Mumbai',
+        city: config.company.location,
         locality: '',
     })
     const [selection, setSelection] = useState({ timing: '', minSalary: '' })
@@ -66,7 +28,7 @@ export default function BookNowModal({ isOpen, onClose }) {
     const resetAll = () => {
         setStep(1)
         setSelectedService('')
-        setDetails({ name: '', phone: '', email: '', city: 'Mumbai', locality: '' })
+        setDetails({ name: '', phone: '', email: '', city: config.company.location, locality: '' })
         setSelection({ timing: '', minSalary: '' })
         setErrors({})
     }
@@ -92,7 +54,7 @@ export default function BookNowModal({ isOpen, onClose }) {
         if (!details.name.trim()) nextErrors.name = 'Name is required'
         if (!/^\d{10}$/.test(details.phone)) nextErrors.phone = 'Valid 10-digit phone required'
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email)) nextErrors.email = 'Valid email required'
-        if (details.city !== 'Mumbai') nextErrors.city = 'Only Mumbai is available right now'
+        if (details.city !== config.company.location) nextErrors.city = `Only ${config.company.location} is available right now`
         if (!details.locality) nextErrors.locality = 'Select a locality'
 
         setErrors(nextErrors)
@@ -126,7 +88,7 @@ export default function BookNowModal({ isOpen, onClose }) {
                 }
             }
 
-            const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/bookings`, {
+            const response = await fetch(`${config.api.baseUrl}/api/bookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -255,7 +217,7 @@ export default function BookNowModal({ isOpen, onClose }) {
                                         onChange={(e) => setDetails({ ...details, city: e.target.value })}
                                         className="w-full px-4 py-2.5 border rounded-lg bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                     >
-                                        <option value="Mumbai">Mumbai</option>
+                                        <option value={config.company.location}>{config.company.location}</option>
                                     </select>
                                     {errors.city && <p className="mt-1 text-sm text-red-600">{errors.city}</p>}
                                 </div>

@@ -6,6 +6,7 @@ import Services from './Services'
 import AboutUs from './AboutUs'
 import ContactUs from './ContactUs'
 import FAQ from './FAQ'
+import config from '../config/env.js'
 
 export default function HeroSection() {
   const [showLearnMore, setShowLearnMore] = useState(false)
@@ -23,20 +24,17 @@ export default function HeroSection() {
         <div className="flex-1 space-y-6 sm:space-y-8 w-full max-w-2xl lg:max-w-none">
           <div className="space-y-3 sm:space-y-4">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-              Professional{' '}
+              {config.company.tagline}{' '}
               <span className="relative">
-                Maid Agency
                 <span className="absolute bottom-0 left-0 w-full h-2 sm:h-3 bg-gradient-to-r from-blue-500 to-purple-500 -z-10 rounded-full"></span>
               </span>{' '}
               in{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                Mumbai
+                {config.company.location}
               </span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg">
-              Experience premium housekeeping services with certified
-              professionals. Book your trusted housekeeper for daily
-              chores and enjoy a spotless home.
+              {config.company.description}
             </p>
           </div>
 
@@ -128,13 +126,13 @@ export default function HeroSection() {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4">
                 Why Choose{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                  Dream Cleaners
+                  {config.company.name}
                 </span>
                 ?
               </h2>
               <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
                 Discover what makes us the most trusted maid agency in
-                Mumbai
+                {config.company.location}
               </p>
             </div>
 
@@ -302,7 +300,7 @@ export default function HeroSection() {
             Happy Customers
           </p>
         </div>
-        <div className="group hover:scale-105 transition-transform duration-300">
+        {/* <div className="group hover:scale-105 transition-transform duration-300">
           <h2 className="text-3xl sm:text-4xl font-bold mb-2">
             150
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
@@ -312,7 +310,7 @@ export default function HeroSection() {
           <p className="text-gray-600 dark:text-gray-300 font-medium text-sm sm:text-base">
             Pincodes & Counting
           </p>
-        </div>
+        </div> */}
       </section>
 
       {/* Register Maid Section - Now handled by React Router */}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import config from '../config/env.js'
 
 export default function Footer() {
    return (
@@ -215,8 +216,11 @@ export default function Footer() {
                            />
                         </svg>
                         <div>
-                           <p className="text-gray-300">+91 98765 43210</p>
-                           <p className="text-gray-300">+91 87654 32109</p>
+                           <div>
+                              <p className="text-gray-300">{config.contact.phone.primary}</p>
+                              <p className="text-gray-300">{config.contact.phone.secondary}</p>
+                           </div>
+
                         </div>
                      </div>
 
@@ -236,10 +240,10 @@ export default function Footer() {
                         </svg>
                         <div>
                            <p className="text-gray-300">
-                              info@dreamcleaners.com
+                              {config.contact.email.info}
                            </p>
                            <p className="text-gray-300">
-                              support@dreamcleaners.com
+                              {config.contact.email.support}
                            </p>
                         </div>
                      </div>
@@ -264,11 +268,14 @@ export default function Footer() {
                               d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                            />
                         </svg>
+                        {
                         <div>
-                           <p className="text-gray-300">123 Business Park</p>
-                           <p className="text-gray-300">Andheri West, Mumbai</p>
-                           <p className="text-gray-300">Maharashtra 400058</p>
+                           <p className="text-gray-300">{config.contact.address.line1}</p>
+                           <p className="text-gray-300">{config.contact.address.line2}</p>
+                           <p className="text-gray-300">{config.contact.address.city}, {config.contact.address.state} {config.contact.address.postalCode}</p>
                         </div>
+                        }
+
                      </div>
                   </div>
                </div>
