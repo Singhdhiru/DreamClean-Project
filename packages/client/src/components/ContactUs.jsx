@@ -31,10 +31,10 @@ export default function ContactUs() {
                         </div>
                         <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Phone</h3>
                         <div className="space-y-2">
-                           <a href="tel:+919876543210" className="block text-lg text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+                           <a href="tel:+918879184339" className="block text-lg text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
                               {config.contact.phone.primary}
                            </a>
-                           <a href="tel:+918765432109" className="block text-lg text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+                           <a href="tel:+919867627730'" className="block text-lg text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
                               {config.contact.phone.secondary}
                            </a>
                         </div>
@@ -52,7 +52,7 @@ export default function ContactUs() {
                         </div>
                         <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Email</h3>
                         <div className="space-y-2">
-                           <a href="mailto:info@dreamcleaners.com" className="block text-lg text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors">
+                           <a href="mailto:trilokzha456@gmail.com" className="block text-lg text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors">
                               trilokzha456@gmail.com
                            </a>
                            <a href="mailto:support@dreamcleaners.com" className="block text-lg text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors">
