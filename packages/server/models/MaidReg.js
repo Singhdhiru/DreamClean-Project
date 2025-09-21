@@ -39,6 +39,28 @@ const maidSchema = new mongoose.Schema(
          required: [true, 'Locality is required'],
          trim: true,
       },
+      services: {
+         type: [String],
+         required: [true, 'At least one service must be selected'],
+         validate: {
+            validator: function (services) {
+               return services && services.length > 0
+            },
+            message: 'At least one service must be selected',
+         },
+         enum: {
+            values: [
+               'Full-Time Maid',
+               'Part-Time Maid',
+               'Cook',
+               'Babysitter',
+               'Elderly Care',
+               'Japa Maid',
+               'Driver',
+            ],
+            message: 'Invalid service selected',
+         },
+      },
       status: {
          type: String,
          enum: ['pending', 'approved', 'rejected', 'active'],

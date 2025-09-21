@@ -5,7 +5,15 @@ import MaidReg from '../models/MaidReg.js'
 // @access  Public
 export const registerMaid = async (req, res) => {
    try {
-      const { name, phone, email, aadharNumber, pincode, locality } = req.body
+      const { name, phone, email, aadharNumber, pincode, locality, services } =
+         req.body
+
+      // Validate services
+      if (!services || !Array.isArray(services) || services.length === 0) {
+         return res
+            .status(400)
+            .json({ message: 'At least one service must be selected' })
+      }
 
       // Check if maid already exists with the same email, phone or aadhar
       const existingMaid = await MaidReg.findOne({
@@ -36,6 +44,7 @@ export const registerMaid = async (req, res) => {
          aadharNumber,
          pincode,
          locality,
+         services,
          status: 'pending',
       })
 
@@ -43,6 +52,7 @@ export const registerMaid = async (req, res) => {
          res.status(201).json({
             _id: maid._id,
             name: maid.name,
+            services: maid.services,
             status: maid.status,
             message: 'Registration successful. Our team will contact you soon.',
          })
@@ -51,6 +61,16 @@ export const registerMaid = async (req, res) => {
       }
    } catch (error) {
       console.error(`Error in maid registration: ${error.message}`)
+
+      // Handle validation errors
+      if (error.name === 'ValidationError') {
+         const errors = Object.values(error.errors).map((err) => err.message)
+         return res.status(400).json({
+            message: 'Validation error',
+            errors,
+         })
+      }
+
       res.status(500).json({ message: 'Server error', error: error.message })
    }
 }

@@ -9,8 +9,8 @@ export const createBooking = async (req, res) => {
 
       // Validate required fields
       if (!service || !customerDetails || !preferences) {
-         return res.status(400).json({ 
-            message: 'Service, customer details, and preferences are required' 
+         return res.status(400).json({
+            message: 'Service, customer details, and preferences are required',
          })
       }
 
@@ -18,13 +18,13 @@ export const createBooking = async (req, res) => {
       const existingBooking = await Booking.findOne({
          $or: [
             { 'customerDetails.phone': customerDetails.phone },
-            { 'customerDetails.email': customerDetails.email }
-         ]
+            { 'customerDetails.email': customerDetails.email },
+         ],
       })
 
       if (existingBooking) {
-         return res.status(400).json({ 
-            message: 'A booking already exists with this phone number or email' 
+         return res.status(400).json({
+            message: 'A booking already exists with this phone number or email',
          })
       }
 
@@ -33,7 +33,7 @@ export const createBooking = async (req, res) => {
          service,
          customerDetails,
          preferences,
-         status: 'pending'
+         status: 'pending',
       })
 
       if (booking) {
@@ -42,26 +42,27 @@ export const createBooking = async (req, res) => {
             service: booking.service,
             status: booking.status,
             bookingDate: booking.bookingDate,
-            message: 'Booking request submitted successfully. Our team will contact you soon.'
+            message:
+               'Booking request submitted successfully. Our team will contact you soon.',
          })
       } else {
          res.status(400).json({ message: 'Invalid booking data' })
       }
    } catch (error) {
       console.error(`Error in booking creation: ${error.message}`)
-      
+
       // Handle validation errors
       if (error.name === 'ValidationError') {
-         const errors = Object.values(error.errors).map(err => err.message)
-         return res.status(400).json({ 
-            message: 'Validation error', 
-            errors 
+         const errors = Object.values(error.errors).map((err) => err.message)
+         return res.status(400).json({
+            message: 'Validation error',
+            errors,
          })
       }
-      
-      res.status(500).json({ 
-         message: 'Server error', 
-         error: error.message 
+
+      res.status(500).json({
+         message: 'Server error',
+         error: error.message,
       })
    }
 }
@@ -74,13 +75,13 @@ export const getBookings = async (req, res) => {
       const bookings = await Booking.find({})
          .sort({ createdAt: -1 })
          .select('-__v')
-      
+
       res.json(bookings)
    } catch (error) {
       console.error(`Error fetching bookings: ${error.message}`)
-      res.status(500).json({ 
-         message: 'Server error', 
-         error: error.message 
+      res.status(500).json({
+         message: 'Server error',
+         error: error.message,
       })
    }
 }
@@ -91,17 +92,17 @@ export const getBookings = async (req, res) => {
 export const getBookingById = async (req, res) => {
    try {
       const booking = await Booking.findById(req.params.id).select('-__v')
-      
+
       if (!booking) {
          return res.status(404).json({ message: 'Booking not found' })
       }
-      
+
       res.json(booking)
    } catch (error) {
       console.error(`Error fetching booking: ${error.message}`)
-      res.status(500).json({ 
-         message: 'Server error', 
-         error: error.message 
+      res.status(500).json({
+         message: 'Server error',
+         error: error.message,
       })
    }
 }
@@ -113,7 +114,15 @@ export const updateBookingStatus = async (req, res) => {
    try {
       const { status, notes } = req.body
 
-      if (!['pending', 'confirmed', 'in_progress', 'completed', 'cancelled'].includes(status)) {
+      if (
+         ![
+            'pending',
+            'confirmed',
+            'in_progress',
+            'completed',
+            'cancelled',
+         ].includes(status)
+      ) {
          return res.status(400).json({ message: 'Invalid status' })
       }
 
@@ -129,18 +138,18 @@ export const updateBookingStatus = async (req, res) => {
       }
 
       const updatedBooking = await booking.save()
-      
+
       res.json({
          _id: updatedBooking._id,
          status: updatedBooking.status,
          notes: updatedBooking.notes,
-         message: 'Booking status updated successfully'
+         message: 'Booking status updated successfully',
       })
    } catch (error) {
       console.error(`Error updating booking status: ${error.message}`)
-      res.status(500).json({ 
-         message: 'Server error', 
-         error: error.message 
+      res.status(500).json({
+         message: 'Server error',
+         error: error.message,
       })
    }
 }
@@ -157,13 +166,13 @@ export const deleteBooking = async (req, res) => {
       }
 
       await Booking.findByIdAndDelete(req.params.id)
-      
+
       res.json({ message: 'Booking deleted successfully' })
    } catch (error) {
       console.error(`Error deleting booking: ${error.message}`)
-      res.status(500).json({ 
-         message: 'Server error', 
-         error: error.message 
+      res.status(500).json({
+         message: 'Server error',
+         error: error.message,
       })
    }
 }

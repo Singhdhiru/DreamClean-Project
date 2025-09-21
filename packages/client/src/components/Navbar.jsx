@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import BookNowModal from './BookNowModal'
+import logo from '../assets/logo.jpeg'
 
 // Navigation Menu Component
-function NavMenu() {
+function NavMenu({ setIsBookOpen }) {
    const location = useLocation()
    const isHomePage = location.pathname === '/'
 
@@ -19,21 +20,37 @@ function NavMenu() {
       }
    }
 
-   const NavItem = ({ to, sectionId, children, isActive = false, cta = false }) => {
-      const baseClasses =
-         'relative group transition-colors duration-200'
+   const NavItem = ({
+      to,
+      sectionId,
+      children,
+      isActive = false,
+      cta = false,
+      onClick,
+   }) => {
+      const baseClasses = 'relative group transition-colors duration-200'
       const colorClasses = 'hover:text-blue-600 dark:hover:text-blue-400'
       const ctaClasses = cta
          ? 'px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg hover:scale-105'
          : ''
       const combinedClasses = `${baseClasses} ${colorClasses} ${ctaClasses} ${isActive ? 'text-blue-600 dark:text-blue-400' : ''}`
 
-      if (isHomePage && sectionId) {
+      const handleClick = (e) => {
+         if (onClick) {
+            onClick(e)
+            return
+         }
+         if (isHomePage && sectionId) {
+            handleNavClick(sectionId, e)
+         }
+      }
+
+      if (onClick || (isHomePage && sectionId)) {
          return (
             <a
-               href={`#${sectionId}`}
+               href={onClick ? '#' : `#${sectionId}`}
                className={combinedClasses}
-               onClick={(e) => handleNavClick(sectionId, e)}
+               onClick={handleClick}
             >
                {children}
                {!cta && (
@@ -54,7 +71,7 @@ function NavMenu() {
    }
 
    return (
-      <div className="hidden md:flex gap-8 font-medium text-gray-700 dark:text-gray-300">
+      <div className="hidden md:flex gap-6 lg:gap-8 font-medium text-gray-700 dark:text-gray-300">
          <NavItem to="/" sectionId="home" isActive={location.pathname === '/'}>
             Home
          </NavItem>
@@ -89,18 +106,79 @@ function NavMenu() {
             FAQ's
          </NavItem>
          <NavItem
+            to="#"
+            cta
+            onClick={(e) => {
+               e.preventDefault()
+               setIsBookOpen(true)
+            }}
+         >
+            Book Now
+         </NavItem>
+         <NavItem
             to="/register-maid"
             isActive={location.pathname === '/register-maid'}
             cta
          >
-            Register as Maid
+            Job as Maid
          </NavItem>
       </div>
    )
 }
 
+// Mobile Navigation Item Component
+function MobileNavItem({ to, sectionId, children, onClick }) {
+   const location = useLocation()
+   const isHomePage = location.pathname === '/'
+   const isActive =
+      location.pathname === to ||
+      (to === '/' && location.pathname === '/') ||
+      (isHomePage && sectionId && location.hash === `#${sectionId}`)
+
+   const handleClick = (e) => {
+      // If we're on home page and item has sectionId, scroll to section
+      if (isHomePage && sectionId) {
+         e.preventDefault()
+         window.history.pushState(null, '', `#${sectionId}`)
+         const element = document.getElementById(sectionId)
+         if (element) {
+            element.scrollIntoView({ behavior: 'smooth' })
+         }
+      }
+      // Always call onClick to close menu
+      onClick && onClick()
+   }
+
+   const baseClasses = `block w-full px-4 py-3 rounded-xl font-medium transition-all duration-200 ${
+      isActive
+         ? 'bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/40 dark:to-purple-900/40 text-blue-700 dark:text-blue-300 border-l-4 border-blue-600 shadow-sm'
+         : 'text-gray-700 dark:text-gray-300 hover:bg-white/70 dark:hover:bg-gray-800/50 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-sm'
+   }`
+
+   // For home page sections, use anchor tags
+   if (isHomePage && sectionId && !to.startsWith('/')) {
+      return (
+         <a
+            href={`#${sectionId}`}
+            className={baseClasses}
+            onClick={handleClick}
+         >
+            {children}
+         </a>
+      )
+   }
+
+   // For other pages, use React Router Link
+   return (
+      <Link to={to} className={baseClasses} onClick={onClick}>
+         {children}
+      </Link>
+   )
+}
+
 export default function Navbar() {
    const [isDarkMode, setIsDarkMode] = useState(false)
+   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
    const location = useLocation()
    const [isBookOpen, setIsBookOpen] = useState(false)
 
@@ -128,89 +206,259 @@ export default function Navbar() {
       }
    }
 
+   const toggleMobileMenu = () => {
+      setIsMobileMenuOpen(!isMobileMenuOpen)
+   }
+
+   const closeMobileMenu = () => {
+      setIsMobileMenuOpen(false)
+   }
+
    return (
       <>
-      <nav className="flex items-center justify-between px-4 md:px-10 py-5 shadow-lg bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm sticky top-0 z-50">
-         {/* Logo and Book Now Button */}
-         <div className="flex items-center gap-2 md:gap-6">
-            <Link
-               to="/"
-               className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent hover:scale-105 transition-transform duration-200 cursor-pointer"
-            >
-               Dream Cleaners
-            </Link>
+         <nav className="relative flex items-center justify-between px-4 md:px-10 py-4 md:py-5 shadow-lg bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm sticky top-0 z-50">
+            {/* Logo */}
+            <div className="flex items-center">
+               <Link
+                  to="/"
+                  className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 cursor-pointer"
+               >
+                  <img
+                     src={logo}
+                     alt="Dream Cleaners Logo"
+                     className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 object-contain rounded-lg"
+                  />
+                  <span className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                     Dream Cleaners
+                  </span>
+               </Link>
+            </div>
 
-            {/* Book Now Button - Hidden on mobile */}
-            <Link
-               to="#"
-               className="hidden md:block px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200 transform"
-               onClick={(e) => {
-                  e.preventDefault()
-                  setIsBookOpen(true)
-               }}
-            >
-               Book Now
-            </Link>
-         </div>
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-4 lg:gap-6">
+               <NavMenu setIsBookOpen={setIsBookOpen} />
+            </div>
 
-         {/* Right side - Menu and Dark Mode Toggle */}
-         <div className="flex items-center gap-4">
-            {/* Menu - Hidden on mobile */}
-            <NavMenu />
+            {/* Mobile Right Side - Book Now, Dark Mode, Hamburger */}
+            <div className="flex items-center gap-2 sm:gap-3">
+               {/* Mobile Book Now Button */}
+               <Link
+                  to="#"
+                  className="lg:hidden px-3 sm:px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-xs sm:text-sm hover:shadow-lg hover:scale-105 transition-all duration-200 transform"
+                  onClick={(e) => {
+                     e.preventDefault()
+                     setIsBookOpen(true)
+                  }}
+               >
+                  Book Now
+               </Link>
 
-            {/* Mobile Book Now Button */}
-            <Link
-               to="#"
-               className="md:hidden px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-sm hover:shadow-lg hover:scale-105 transition-all duration-200 transform"
-               onClick={(e) => {
-                  e.preventDefault()
-                  setIsBookOpen(true)
-               }}
-            >
-               Book Now
-            </Link>
+               {/* Dark Mode Toggle Button */}
+               <button
+                  onClick={toggleDarkMode}
+                  className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+                  aria-label="Toggle dark mode"
+               >
+                  {isDarkMode ? (
+                     // Sun icon for light mode
+                     <svg
+                        className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                     >
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           strokeWidth={2}
+                           d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                        />
+                     </svg>
+                  ) : (
+                     // Moon icon for dark mode
+                     <svg
+                        className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                     >
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           strokeWidth={2}
+                           d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                        />
+                     </svg>
+                  )}
+               </button>
 
-            {/* Dark Mode Toggle Button */}
-            <button
-               onClick={toggleDarkMode}
-               className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
-               aria-label="Toggle dark mode"
-            >
-               {isDarkMode ? (
-                  // Sun icon for light mode
+               {/* Mobile Hamburger Menu Button */}
+               <button
+                  onClick={toggleMobileMenu}
+                  className="lg:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+                  aria-label="Toggle mobile menu"
+               >
                   <svg
-                     className="w-5 h-5 text-yellow-500"
+                     className={`w-5 h-5 text-gray-600 dark:text-gray-300 transition-transform duration-200 ${isMobileMenuOpen ? 'rotate-90' : ''}`}
                      fill="none"
                      stroke="currentColor"
                      viewBox="0 0 24 24"
                   >
-                     <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-                     />
+                     {isMobileMenuOpen ? (
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           strokeWidth={2}
+                           d="M6 18L18 6M6 6l12 12"
+                        />
+                     ) : (
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           strokeWidth={2}
+                           d="M4 6h16M4 12h16M4 18h16"
+                        />
+                     )}
                   </svg>
-               ) : (
-                  // Moon icon for dark mode
-                  <svg
-                     className="w-5 h-5 text-gray-600"
-                     fill="none"
-                     stroke="currentColor"
-                     viewBox="0 0 24 24"
+               </button>
+            </div>
+
+            {/* Mobile Menu Overlay */}
+            {isMobileMenuOpen && (
+               <div
+                  className="fixed inset-0 z-40 bg-black bg-opacity-50 lg:hidden"
+                  onClick={closeMobileMenu}
+               />
+            )}
+
+            {/* Mobile Menu */}
+            <div
+               className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-gradient-to-br from-white via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 shadow-2xl transform transition-transform duration-300 ease-in-out z-50 lg:hidden border-l border-blue-100 dark:border-gray-700 ${
+                  isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+               }`}
+            >
+               {/* Mobile Menu Header */}
+               <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-600/10 to-purple-600/10 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-blue-200 dark:border-gray-600">
+                  <div className="flex items-center gap-2">
+                     <img
+                        src={logo}
+                        alt="Dream Cleaners Logo"
+                        className="h-8 w-8 object-contain rounded-lg"
+                     />
+                     <h2 className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        Menu
+                     </h2>
+                  </div>
+                  <button
+                     onClick={closeMobileMenu}
+                     className="p-2 rounded-full bg-white/50 dark:bg-gray-800/50 hover:bg-white/80 dark:hover:bg-gray-700/80 transition-all duration-200 shadow-sm"
+                     aria-label="Close menu"
                   >
-                     <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                     />
-                  </svg>
-               )}
-            </button>
-         </div>
-      </nav>
-      <BookNowModal isOpen={isBookOpen} onClose={() => setIsBookOpen(false)} />
+                     <svg
+                        className="w-5 h-5 text-gray-600 dark:text-gray-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                     >
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           strokeWidth={2}
+                           d="M6 18L18 6M6 6l12 12"
+                        />
+                     </svg>
+                  </button>
+               </div>
+
+               {/* Mobile Menu Items */}
+               <div className="flex flex-col p-6 space-y-3 h-full overflow-y-auto bg-transparent">
+                  <div className="space-y-3">
+                     {/* Home */}
+                     <MobileNavItem
+                        to="/"
+                        sectionId="home"
+                        onClick={closeMobileMenu}
+                     >
+                        <span className="flex items-center gap-3">
+                           <span className="text-lg">🏠</span>
+                           <span>Home</span>
+                        </span>
+                     </MobileNavItem>
+
+                     {/* Services */}
+                     <MobileNavItem
+                        to="/#services"
+                        sectionId="services"
+                        onClick={closeMobileMenu}
+                     >
+                        <span className="flex items-center gap-3">
+                           <span className="text-lg">🛠️</span>
+                           <span>Services</span>
+                        </span>
+                     </MobileNavItem>
+
+                     {/* About Us */}
+                     <MobileNavItem to="/about" onClick={closeMobileMenu}>
+                        <span className="flex items-center gap-3">
+                           <span className="text-lg">ℹ️</span>
+                           <span>About Us</span>
+                        </span>
+                     </MobileNavItem>
+
+                     {/* Contact Us */}
+                     <MobileNavItem to="/contact" onClick={closeMobileMenu}>
+                        <span className="flex items-center gap-3">
+                           <span className="text-lg">📞</span>
+                           <span>Contact Us</span>
+                        </span>
+                     </MobileNavItem>
+
+                     {/* FAQ */}
+                     <MobileNavItem to="/faq" onClick={closeMobileMenu}>
+                        <span className="flex items-center gap-3">
+                           <span className="text-lg">❓</span>
+                           <span>FAQ's</span>
+                        </span>
+                     </MobileNavItem>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="w-full h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent dark:via-gray-600 my-4"></div>
+
+                  {/* Book Now Button */}
+                  <button
+                     onClick={() => {
+                        setIsBookOpen(true)
+                        closeMobileMenu()
+                     }}
+                     className="w-full px-4 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold text-center hover:shadow-xl hover:scale-[1.02] transition-all duration-200 shadow-lg"
+                  >
+                     📅 Book Now
+                  </button>
+
+                  {/* Job as Maid Button */}
+                  <Link
+                     to="/register-maid"
+                     className="w-full px-4 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-xl font-semibold text-center hover:shadow-xl hover:scale-[1.02] transition-all duration-200 shadow-lg"
+                     onClick={closeMobileMenu}
+                  >
+                     👥 Job as Maid
+                  </Link>
+
+                  {/* Footer Info */}
+                  <div className="mt-auto pt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                     <p className="font-medium">
+                        Professional Cleaning Services
+                     </p>
+                     <p>📍 Mumbai & Nearby Areas</p>
+                  </div>
+               </div>
+            </div>
+         </nav>
+         <BookNowModal
+            isOpen={isBookOpen}
+            onClose={() => setIsBookOpen(false)}
+         />
       </>
    )
 }

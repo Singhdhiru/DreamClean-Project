@@ -4,7 +4,7 @@ import {
    getBookings,
    getBookingById,
    updateBookingStatus,
-   deleteBooking
+   deleteBooking,
 } from '../controllers/bookingController.js'
 
 const router = express.Router()

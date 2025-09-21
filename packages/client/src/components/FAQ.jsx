@@ -64,8 +64,8 @@ export default function FAQ() {
    const faqs = faqData
 
    const toggleFAQ = (index) => {
-      setOpenIndex(openIndex === index ? null : index);
-   };
+      setOpenIndex(openIndex === index ? null : index)
+   }
 
    return (
       <section className="px-6 py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800">
@@ -73,15 +73,26 @@ export default function FAQ() {
             {/* Header */}
             <div className="text-center mb-16">
                <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl mb-6">
-                  <svg className="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                     className="w-8 h-8 text-blue-600 dark:text-blue-400"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24"
+                  >
+                     <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                     />
                   </svg>
                </div>
                <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">
                   Frequently Asked Questions
                </h2>
                <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                  Got questions? We've got answers! Find everything you need to know about our cleaning services.
+                  Got questions? We've got answers! Find everything you need to
+                  know about our cleaning services.
                </p>
             </div>
 
@@ -106,8 +117,11 @@ export default function FAQ() {
                                  {item.q}
                               </h3>
                            </div>
-                           <div className={`flex-shrink-0 transform transition-transform duration-300 ${openIndex === idx ? 'rotate-180' : ''
-                              }`}>
+                           <div
+                              className={`flex-shrink-0 transform transition-transform duration-300 ${
+                                 openIndex === idx ? 'rotate-180' : ''
+                              }`}
+                           >
                               <svg
                                  className="w-6 h-6 text-blue-600 dark:text-blue-400"
                                  fill="none"
@@ -125,8 +139,13 @@ export default function FAQ() {
                         </div>
                      </button>
 
-                     <div className={`overflow-hidden transition-all duration-300 ${openIndex === idx ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                        }`}>
+                     <div
+                        className={`overflow-hidden transition-all duration-300 ${
+                           openIndex === idx
+                              ? 'max-h-96 opacity-100'
+                              : 'max-h-0 opacity-0'
+                        }`}
+                     >
                         <div className="px-6 md:px-8 pb-6 md:pb-8">
                            <div className="ml-14 pt-2 border-l-2 border-blue-100 dark:border-blue-900/30 pl-6">
                               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -146,18 +165,39 @@ export default function FAQ() {
                      Still have questions?
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-md mx-auto">
-                     Our friendly support team is here to help you 24/7. Get in touch and we'll respond within minutes.
+                     Our friendly support team is here to help you 24/7. Get in
+                     touch and we'll respond within minutes.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                      <button className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors duration-200 flex items-center gap-2">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        <svg
+                           className="w-5 h-5"
+                           fill="none"
+                           stroke="currentColor"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                           />
                         </svg>
                         Live Chat
                      </button>
                      <button className="px-8 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 font-semibold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-200 flex items-center gap-2">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        <svg
+                           className="w-5 h-5"
+                           fill="none"
+                           stroke="currentColor"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                           />
                         </svg>
                         Email Support
                      </button>
@@ -166,5 +206,5 @@ export default function FAQ() {
             </div>
          </div>
       </section>
-   );
+   )
 }

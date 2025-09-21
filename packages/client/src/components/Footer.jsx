@@ -217,10 +217,13 @@ export default function Footer() {
                         </svg>
                         <div>
                            <div>
-                              <p className="text-gray-300">{config.contact.phone.primary}</p>
-                              <p className="text-gray-300">{config.contact.phone.secondary}</p>
+                              <p className="text-gray-300">
+                                 {config.contact.phone.primary}
+                              </p>
+                              <p className="text-gray-300">
+                                 {config.contact.phone.secondary}
+                              </p>
                            </div>
-
                         </div>
                      </div>
 
@@ -269,13 +272,20 @@ export default function Footer() {
                            />
                         </svg>
                         {
-                        <div>
-                           <p className="text-gray-300">{config.contact.address.line1}</p>
-                           <p className="text-gray-300">{config.contact.address.line2}</p>
-                           <p className="text-gray-300">{config.contact.address.city}, {config.contact.address.state} {config.contact.address.postalCode}</p>
-                        </div>
+                           <div>
+                              <p className="text-gray-300">
+                                 {config.contact.address.line1}
+                              </p>
+                              <p className="text-gray-300">
+                                 {config.contact.address.line2}
+                              </p>
+                              <p className="text-gray-300">
+                                 {config.contact.address.city},{' '}
+                                 {config.contact.address.state}{' '}
+                                 {config.contact.address.postalCode}
+                              </p>
+                           </div>
                         }
-
                      </div>
                   </div>
                </div>

@@ -20,5 +20,4 @@ export default function AboutPage() {
    )
 }
 
-
-//* hii 
+//* hii
