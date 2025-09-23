@@ -6,6 +6,7 @@ import Services from './Services'
 import AboutUs from './AboutUs'
 import ContactUs from './ContactUs'
 import FAQ from './FAQ'
+import ChatWidget from './ChatWidget'
 import config from '../config/env.js'
 import { LOCALITIES } from '../config/location.js'
 
@@ -347,6 +348,9 @@ export default function HeroSection() {
             isOpen={isBookOpen}
             onClose={() => setIsBookOpen(false)}
          />
+
+         {/* Live Chat Widget */}
+         <ChatWidget />
       </div>
    )
 }

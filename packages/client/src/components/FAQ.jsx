@@ -168,7 +168,7 @@ export default function FAQ() {
                      Our friendly support team is here to help you 24/7. Get in
                      touch and we'll respond within minutes.
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                  {/* <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                      <button className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors duration-200 flex items-center gap-2">
                         <svg
                            className="w-5 h-5"
@@ -201,7 +201,7 @@ export default function FAQ() {
                         </svg>
                         Email Support
                      </button>
-                  </div>
+                  </div> */}
                </div>
             </div>
          </div>
