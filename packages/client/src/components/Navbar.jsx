@@ -105,7 +105,7 @@ function NavMenu({ setIsBookOpen }) {
          >
             FAQ's
          </NavItem>
-         <NavItem
+         {/* <NavItem
             to="#"
             cta
             onClick={(e) => {
@@ -121,7 +121,7 @@ function NavMenu({ setIsBookOpen }) {
             cta
          >
             Job as Maid
-         </NavItem>
+         </NavItem> */}
       </div>
    )
 }
@@ -149,11 +149,10 @@ function MobileNavItem({ to, sectionId, children, onClick }) {
       onClick && onClick()
    }
 
-   const baseClasses = `block w-full px-4 py-3 rounded-xl font-medium transition-all duration-200 ${
-      isActive
+   const baseClasses = `block w-full px-4 py-3 rounded-xl font-medium transition-all duration-200 ${isActive
          ? 'bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/40 dark:to-purple-900/40 text-blue-700 dark:text-blue-300 border-l-4 border-blue-600 shadow-sm'
          : 'text-gray-700 dark:text-gray-300 hover:bg-white/70 dark:hover:bg-gray-800/50 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-sm'
-   }`
+      }`
 
    // For home page sections, use anchor tags
    if (isHomePage && sectionId && !to.startsWith('/')) {
@@ -185,13 +184,14 @@ export default function Navbar() {
    useEffect(() => {
       // Check for saved theme preference or default to light mode
       const savedTheme = localStorage.getItem('theme')
-      if (
-         savedTheme === 'dark' ||
-         (!savedTheme &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches)
-      ) {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
          setIsDarkMode(true)
          document.documentElement.classList.add('dark')
+      } else {
+         setIsDarkMode(false)
+         document.documentElement.classList.remove('dark')
       }
    }, [])
 
@@ -333,9 +333,8 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             <div
-               className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-gradient-to-br from-white via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 shadow-2xl transform transition-transform duration-300 ease-in-out z-50 lg:hidden border-l border-blue-100 dark:border-gray-700 ${
-                  isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-               }`}
+               className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-gradient-to-br from-white via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 shadow-2xl transform transition-transform duration-300 ease-in-out z-50 lg:hidden border-l border-blue-100 dark:border-gray-700 ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+                  }`}
             >
                {/* Mobile Menu Header */}
                <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-600/10 to-purple-600/10 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-blue-200 dark:border-gray-600">

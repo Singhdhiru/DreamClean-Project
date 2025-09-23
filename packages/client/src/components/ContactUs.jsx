@@ -94,7 +94,7 @@ export default function ContactUs() {
                               href="mailto:support@dreamcleaners.com"
                               className="block text-lg text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
                            >
-                              support@dreamcleaners.com
+                              Mumbai@gamil.com
                            </a>
                         </div>
                         <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
@@ -166,7 +166,7 @@ export default function ContactUs() {
                <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
                   {/* Facebook */}
                   <a
-                     href="https://facebook.com/dreamcleaners"
+                     href="https://www.facebook.com/people/Trilok-Jha/pfbid0wkUywjfemEK7PYyfQG1MXAj7X1quMhtrcGZ1cAwkbNkaivzzZyqPtZySf1k7qEr8l/?rdid=JqmFgznSChQK6HHT&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1H61aYov6Q%2F"
                      target="_blank"
                      rel="noopener noreferrer"
                      className="group bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-white/20 dark:border-gray-700/20"
@@ -187,7 +187,7 @@ export default function ContactUs() {
 
                   {/* Instagram */}
                   <a
-                     href="https://instagram.com/dreamcleaners"
+                     href="https://www.instagram.com/dreamcoleanindia?igsh=YzljYTk1ODg3Zg=="
                      target="_blank"
                      rel="noopener noreferrer"
                      className="group bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-white/20 dark:border-gray-700/20"
@@ -228,7 +228,7 @@ export default function ContactUs() {
 
                   {/* WhatsApp */}
                   <a
-                     href="https://wa.me/88791 84339"
+                     href="https://wa.me/+918879184339"
                      target="_blank"
                      rel="noopener noreferrer"
                      className="group bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-white/20 dark:border-gray-700/20"

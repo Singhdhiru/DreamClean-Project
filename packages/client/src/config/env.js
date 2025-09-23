@@ -34,9 +34,7 @@ const config = {
       },
       email: {
          info: 'trilokzha456@gmail.com',
-         support:
-            import.meta.env.VITE_CONTACT_EMAIL_SUPPORT ||
-            'support@dreamcleaners.com',
+         support:'Mumbai@gamil.com',
       },
       address: {
          line1: 'Chawl No.43, Lalji, Galli Road',
@@ -50,13 +48,13 @@ const config = {
       social: {
          facebook:
             import.meta.env.VITE_SOCIAL_FACEBOOK ||
-            'https://facebook.com/dreamcleaners',
+            'https://facebook.com/dhirajsingh730',
          twitter:
             import.meta.env.VITE_SOCIAL_TWITTER ||
-            'https://twitter.com/dreamcleaners',
+            'https://www.instagram.com/dreamcoleanindia?igsh=YzljYTk1ODg3Zg==',
          instagram:
             import.meta.env.VITE_SOCIAL_INSTAGRAM ||
-            'https://instagram.com/dreamcleaners',
+            'https://www.instagram.com/dreamcoleanindia/?igsh=YzljYTk1ODg3Zg%3D%3D',
       },
       hours: {
          weekdays: import.meta.env.VITE_HOURS_WEEKDAYS || '9:00 AM - 8:00 PM',
