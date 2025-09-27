@@ -3,9 +3,15 @@ import mongoose from 'mongoose'
 
 const bookingSchema = new mongoose.Schema(
    {
-      service: {
-         type: String,
-         required: [true, 'Service is required'],
+      services: {
+         type: [String],
+         required: [true, 'At least one service is required'],
+         validate: {
+            validator: function(services) {
+               return services && services.length > 0;
+            },
+            message: 'At least one service must be selected'
+         },
          enum: [
             'Full-Time Maid',
             'Part-Time Maid',

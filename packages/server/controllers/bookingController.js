@@ -5,12 +5,12 @@ import Booking from '../models/Booking.js'
 // @access  Public
 export const createBooking = async (req, res) => {
    try {
-      const { service, customerDetails, preferences } = req.body
+      const { services, customerDetails, preferences } = req.body
 
       // Validate required fields
-      if (!service || !customerDetails || !preferences) {
+      if (!services || !Array.isArray(services) || services.length === 0 || !customerDetails || !preferences) {
          return res.status(400).json({
-            message: 'Service, customer details, and preferences are required',
+            message: 'Services (at least one), customer details, and preferences are required',
          })
       }
 
@@ -30,7 +30,7 @@ export const createBooking = async (req, res) => {
 
       // Create new booking
       const booking = await Booking.create({
-         service,
+         services,
          customerDetails,
          preferences,
          status: 'pending',
@@ -39,7 +39,7 @@ export const createBooking = async (req, res) => {
       if (booking) {
          res.status(201).json({
             _id: booking._id,
-            service: booking.service,
+            services: booking.services,
             status: booking.status,
             bookingDate: booking.bookingDate,
             message:

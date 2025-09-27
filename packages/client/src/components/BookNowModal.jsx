@@ -11,7 +11,7 @@ const SALARY_OPTIONS = config.pricing
 
 export default function BookNowModal({ isOpen, onClose }) {
    const [step, setStep] = useState(1)
-   const [selectedService, setSelectedService] = useState('')
+   const [selectedServices, setSelectedServices] = useState([])
    const [details, setDetails] = useState({
       name: '',
       phone: '',
@@ -65,7 +65,7 @@ export default function BookNowModal({ isOpen, onClose }) {
 
    const resetAll = () => {
       setStep(1)
-      setSelectedService('')
+      setSelectedServices([])
       setDetails({
          name: '',
          phone: '',
@@ -77,6 +77,21 @@ export default function BookNowModal({ isOpen, onClose }) {
       setErrors({})
       setLocalitySearch('')
       setShowLocalityDropdown(false)
+   }
+
+   const handleServiceToggle = (service) => {
+      setSelectedServices(prev => {
+         const newServices = prev.includes(service)
+            ? prev.filter(s => s !== service)
+            : [...prev, service]
+
+         // Clear error when at least one service is selected
+         if (newServices.length > 0 && errors.services) {
+            setErrors({ ...errors, services: '' })
+         }
+
+         return newServices
+      })
    }
 
    const handleLocalitySelect = (locality) => {
@@ -96,8 +111,8 @@ export default function BookNowModal({ isOpen, onClose }) {
    }
 
    const nextFromService = () => {
-      if (!selectedService) {
-         setErrors({ service: 'Please select a service' })
+      if (!selectedServices || selectedServices.length === 0) {
+         setErrors({ services: 'Please select at least one service' })
          return
       }
       setErrors({})
@@ -132,7 +147,7 @@ export default function BookNowModal({ isOpen, onClose }) {
 
       try {
          const bookingData = {
-            service: selectedService,
+            services: selectedServices,
             customerDetails: {
                name: details.name,
                phone: details.phone,
@@ -237,25 +252,39 @@ export default function BookNowModal({ isOpen, onClose }) {
                {step === 1 && (
                   <div>
                      <h4 className="text-sm sm:text-base font-semibold mb-3 text-gray-800 dark:text-gray-100">
-                        Select a service
+                        Select services (you can choose multiple)
                      </h4>
                      <div className="grid grid-cols-1 gap-3">
                         {SERVICES.map((s) => (
                            <button
                               key={s}
-                              onClick={() => setSelectedService(s)}
-                              className={`px-4 py-3 rounded-xl border text-sm font-medium transition-all touch-manipulation min-h-[52px] text-center ${selectedService === s
-                                 ? 'border-blue-500 text-blue-700 bg-blue-50 dark:bg-blue-900/30'
-                                 : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                              onClick={() => handleServiceToggle(s)}
+                              className={`px-4 py-3 rounded-xl border text-sm font-medium transition-all touch-manipulation min-h-[52px] text-left relative ${selectedServices.includes(s)
+                                    ? 'border-blue-500 text-blue-700 bg-blue-50 dark:bg-blue-900/30'
+                                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
                                  }`}
                            >
-                              {s}
+                              <div className="flex items-center justify-between">
+                                 <span>{s}</span>
+                                 {selectedServices.includes(s) && (
+                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                    </svg>
+                                 )}
+                              </div>
                            </button>
                         ))}
                      </div>
-                     {errors.service && (
+                     {selectedServices.length > 0 && (
+                        <div className="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                           <p className="text-sm text-blue-700 dark:text-blue-300">
+                              Selected {selectedServices.length} service{selectedServices.length > 1 ? 's' : ''}: {selectedServices.join(', ')}
+                           </p>
+                        </div>
+                     )}
+                     {errors.services && (
                         <p className="mt-3 text-sm text-red-600">
-                           {errors.service}
+                           {errors.services}
                         </p>
                      )}
                      <div className="mt-6 flex justify-end">
