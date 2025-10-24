@@ -142,8 +142,8 @@ const LiveChat = ({ isOpen, onClose }) => {
                         >
                             <div
                                 className={`max-w-[80%] p-3 rounded-lg ${message.isBot
-                                        ? 'bg-gray-100 text-gray-800'
-                                        : 'bg-blue-600 text-white'
+                                    ? 'bg-gray-100 text-gray-800'
+                                    : 'bg-blue-600 text-white'
                                     }`}
                             >
                                 <p className="text-sm">{message.text}</p>
@@ -179,7 +179,7 @@ const LiveChat = ({ isOpen, onClose }) => {
                             onChange={(e) => setInputValue(e.target.value)}
                             onKeyPress={handleKeyPress}
                             placeholder="Type your message..."
-                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="flex-1 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         />
                         <button
                             onClick={() => handleSendMessage()}
