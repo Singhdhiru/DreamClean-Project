@@ -1,19 +1,43 @@
 version: '3.9'
 
 services:
-   heirmaids:
-      build: .
-      image: heirmaids-dev:latest
-      container_name: heirmaids-dev
-      command: bun run dev
-      volumes:
-         - .:/app
-         - /app/node_modules
+   mongo:
+      image: mongo:latest
+      container_name: heirmaids-mongo
       ports:
-         - '5173:5173' # frontend (Vite)
-         - '3000:3000' # backend (Express)
+         - '27017:27017'
+      volumes:
+         - mongo_data:/data/db
+
+   server:
+      build: 
+         context: ./packages/server
+         dockerfile: ../../Dockerfile
+      container_name: heirmaids-server
+      command: bun run start:docker
+      volumes:
+         - ./packages/server:/app/server
+      ports:
+         - '4000:4000'
+      environment:
+         NODE_ENV: docker
+      depends_on:
+         - mongo
+
+   client:
+      build:
+         context: ./packages/client
+         dockerfile: ../../Dockerfile
+      container_name: heirmaids-client
+      command: bun run dev --host
+      volumes:
+         - ./packages/client:/app/client
+      ports:
+         - '5173:5173'
       environment:
          NODE_ENV: development
-      # For Vite HMR over Docker on Windows, add: CHOKIDAR_USEPOLLING=true
-      # environment:
-      #   - CHOKIDAR_USEPOLLING=true
+      depends_on:
+         - server
+
+volumes:
+   mongo_data:

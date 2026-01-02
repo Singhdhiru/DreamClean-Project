@@ -12,8 +12,22 @@ export default defineConfig({
       },
    },
    server: {
-      proxy: {
-         '/test': 'http://localhost:3000',
+      host: true,
+      port: 5173,
+      hmr: {
+         overlay: true
       },
+      proxy: {
+         '/api': 'http://localhost:4000',
+         '/test': 'http://localhost:4000',
+      },
+   },
+   optimizeDeps: {
+      exclude: ['lucide-react'],
+   },
+   test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: './vitest.setup.js',
    },
 })

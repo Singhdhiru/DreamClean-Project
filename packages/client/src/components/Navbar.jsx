@@ -570,6 +570,13 @@ function NavMenu({ setIsBookOpen }) {
          >
             <span className="px-3 py-2">FAQ's</span>
          </NavItem>
+         <NavItem
+            to="/admin/login"
+            isActive={location.pathname.startsWith('/admin')}
+            cta
+         >
+            Dashboard
+         </NavItem>
       </div>
    )
 }
@@ -849,6 +856,16 @@ export default function Navbar() {
 
                   {/* Divider */}
                   <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent my-8"></div>
+
+                  {/* Admin Dashboard Button */}
+                  <Link
+                     to="/admin/login"
+                     className="w-full px-6 py-4 bg-gradient-to-r from-indigo-600 to-purple-700 text-white rounded-2xl font-semibold text-center hover:shadow-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center justify-center gap-3"
+                     onClick={closeMobileMenu}
+                  >
+                     <span className="text-xl">🔐</span>
+                     <span>Admin Dashboard</span>
+                  </Link>
 
                   {/* Action Buttons */}
                   <div className="space-y-4">

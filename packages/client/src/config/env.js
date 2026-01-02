@@ -34,7 +34,7 @@ const config = {
       },
       email: {
          info: 'trilokzha456@gmail.com',
-         support:'Mumbai@gamil.com',
+         support:'Mumbai@gmail.com',
       },
       address: {
          line1: 'Chawl No.43, Lalji, Galli Road',
