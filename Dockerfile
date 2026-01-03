@@ -10,8 +10,9 @@ WORKDIR /app
 
 # Copy lockfiles and package manifests first for better caching
 COPY package.json bun.lockb ./
-COPY packages/server/package.json ./packages/server/
-COPY packages/client/package.json ./packages/client/
+COPY apps/server/package.json ./apps/server/
+COPY apps/client/package.json ./apps/client/
+COPY apps/admin/package.json ./apps/admin/
 
 # Install deps
 RUN bun install
@@ -20,7 +21,7 @@ RUN bun install
 COPY . .
 
 # Expose frontend and backend ports
-EXPOSE 3000 5173
+EXPOSE 3000 5173 5174
 
 # Default command - run monorepo dev script (concurrently)
 CMD ["bun", "run", "dev"]

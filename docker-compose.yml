@@ -1,24 +1,24 @@
-version: '3.9'
+version: "3.9"
 
 services:
    mongo:
       image: mongo:latest
       container_name: heirmaids-mongo
       ports:
-         - '27017:27017'
+         - "27017:27017"
       volumes:
          - mongo_data:/data/db
 
    server:
-      build: 
-         context: ./packages/server
-         dockerfile: ../../Dockerfile
+      build:
+         context: .
+         dockerfile: Dockerfile
       container_name: heirmaids-server
       command: bun run start:docker
       volumes:
-         - ./packages/server:/app/server
+         - ./apps/server:/app/apps/server
       ports:
-         - '4000:4000'
+         - "4000:4000"
       environment:
          NODE_ENV: docker
       depends_on:
@@ -26,14 +26,29 @@ services:
 
    client:
       build:
-         context: ./packages/client
-         dockerfile: ../../Dockerfile
+         context: .
+         dockerfile: Dockerfile
       container_name: heirmaids-client
       command: bun run dev --host
       volumes:
-         - ./packages/client:/app/client
+         - ./apps/client:/app/apps/client
       ports:
-         - '5173:5173'
+         - "5173:5173"
+      environment:
+         NODE_ENV: development
+      depends_on:
+         - server
+
+   admin:
+      build:
+         context: .
+         dockerfile: Dockerfile
+      container_name: heirmaids-admin
+      command: bun run dev --host
+      volumes:
+         - ./apps/admin:/app/apps/admin
+      ports:
+         - "5174:5174"
       environment:
          NODE_ENV: development
       depends_on:

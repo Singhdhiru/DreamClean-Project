@@ -4,11 +4,14 @@
    "type": "module",
    "private": true,
    "scripts": {
-      "dev": "bun run index.ts",
+      "dev": "concurrently \"bun run --cwd apps/server dev\" \"bun run --cwd apps/client dev\" \"bun run --cwd apps/admin dev\"",
       "format": "prettier --write .",
       "prepare-prod": "bun run scripts/prepare-production.js",
       "deploy": "bash scripts/deploy.sh"
    },
+   "workspaces": [
+      "apps/*"
+   ],
    "devDependencies": {
       "@types/bun": "latest",
       "concurrently": "^9.2.1",

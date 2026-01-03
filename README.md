@@ -17,16 +17,31 @@
 
 ## 📖 Table of Contents
 
-- [About the Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Getting Started](#-getting-started)
-- [API Documentation](#-api-documentation)
-- [Development Workflow](#-development-workflow)
-- [Deployment](#-deployment)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Support](#-support)
+- [🏠 Heir-Maids](#-heir-maids)
+  - [📖 Table of Contents](#-table-of-contents)
+  - [💡 About the Project](#-about-the-project)
+  - [✨ Key Features](#-key-features)
+    - [🔥 For Customers](#-for-customers)
+    - [👥 For Service Providers](#-for-service-providers)
+    - [🛠 Technical Highlights](#-technical-highlights)
+  - [🏗 System Architecture](#-system-architecture)
+    - [Tech Stack](#tech-stack)
+    - [Directory Structure](#directory-structure)
+  - [🚀 Getting Started](#-getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+  - [🌐 API Documentation](#-api-documentation)
+    - [📥 Import Collection](#-import-collection)
+    - [Key Endpoints](#key-endpoints)
+  - [👥 Development Workflow](#-development-workflow)
+    - [Branch Strategy](#branch-strategy)
+    - [Daily Workflow](#daily-workflow)
+  - [🚢 Deployment](#-deployment)
+    - [Docker](#docker)
+    - [Production Checklist](#production-checklist)
+  - [🤝 Contributing](#-contributing)
+  - [📝 License](#-license)
+  - [📞 Support](#-support)
 
 ---
 
@@ -76,15 +91,20 @@ This project follows a **Monorepo** structure managed by Bun workspaces, ensurin
 
 ```
 🏠 Heir-Maids/
-├── 📂 packages/
-│   ├── 🎨 client/                 # React Frontend
+├── 📂 apps/
+│   ├── 🎨 client/                 # Customer Frontend (Port 5173)
 │   │   ├── 📂 src/
-│   │   │   ├── 📂 components/      # UI Components
-│   │   │   ├── 📂 hooks/           # Custom Hooks
-│   │   │   └── 📂 lib/             # Utilities
+│   │   │   ├── 📂 apps/main/       # Main App Logic
+│   │   │   └── 📂 components/      # UI Components
 │   │   └── 📄 vite.config.js
 │   │
-│   └── 🚀 server/                 # Express Backend
+│   ├── 🛡️ admin/                  # Admin Dashboard (Port 5174)
+│   │   ├── 📂 src/
+│   │   │   ├── 📂 apps/admin/      # Admin App Logic
+│   │   │   └── 📂 components/      # Admin Components
+│   │   └── 📄 vite.config.js
+│   │
+│   └── 🚀 server/                 # Express Backend (Port 4000)
 │       ├── 📂 controllers/        # Request Handlers
 │       ├── 📂 models/             # Mongoose Models
 │       ├── 📂 routes/             # API Endpoints
@@ -121,8 +141,10 @@ This project follows a **Monorepo** structure managed by Bun workspaces, ensurin
 3.  **Environment Setup**
     ```bash
     # Copy example env files
-    cp packages/server/.env.example packages/server/.env
-    cp packages/client/.env.example packages/client/.env
+    # Copy example env files
+    cp apps/server/.env.example apps/server/.env
+    cp apps/client/.env.example apps/client/.env
+    cp apps/admin/.env.example apps/admin/.env
     
     # Update .env files with your local configuration
     ```
@@ -131,8 +153,9 @@ This project follows a **Monorepo** structure managed by Bun workspaces, ensurin
     ```bash
     bun run dev
     ```
-    - **Frontend**: `http://localhost:5173`
-    - **Backend**: `http://localhost:3000`
+    - **Client App**: `http://localhost:5173`
+    - **Admin App**: `http://localhost:5174`
+    - **Backend API**: `http://localhost:4000`
 
 ---
 
