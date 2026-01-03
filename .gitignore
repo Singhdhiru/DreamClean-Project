@@ -50,3 +50,8 @@ coverage/
 
 # Misc
 *.tgz
+
+# Documentation
+*.md
+!README.md
+!apps/**/README.md
