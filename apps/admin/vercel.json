@@ -1,0 +1,12 @@
+{
+    "rewrites": [
+        {
+            "source": "/admin/assets/:match*",
+            "destination": "/assets/:match*"
+        },
+        {
+            "source": "/admin/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}
