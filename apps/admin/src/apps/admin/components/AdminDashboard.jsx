@@ -38,9 +38,9 @@ const AdminDashboard = () => {
             ])
 
             setStats({
-               totalMaids: maidsResponse.data.maids?.length || 0,
-               totalBookings: bookingsResponse.data.bookings?.length || 0,
-               recentBookings: bookingsResponse.data.bookings?.slice(0, 5) || []
+               totalMaids: maidsResponse.data?.length || 0,
+               totalBookings: bookingsResponse.data?.length || 0,
+               recentBookings: bookingsResponse.data?.slice(0, 5) || []
             })
          } catch (error) {
             console.error('Error fetching dashboard data:', error)
@@ -193,10 +193,10 @@ const AdminDashboard = () => {
                                           </td>
                                           <td className="px-6 py-4 whitespace-nowrap">
                                              <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${booking.status === 'confirmed'
-                                                   ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
-                                                   : booking.status === 'pending'
-                                                      ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
-                                                      : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
+                                                ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
+                                                : booking.status === 'pending'
+                                                   ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
+                                                   : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
                                                 }`}>
                                                 {booking.status || 'pending'}
                                              </span>
