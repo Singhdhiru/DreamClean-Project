@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react'
 import { useAdmin } from '../context/AdminContext'
 import { useNavigate } from 'react-router-dom'
 import { maidsAPI, bookingsAPI } from '../../../shared/api'
-import { ROUTES } from '../../../shared/constants'
+import { ROUTES, STORAGE_KEYS } from '../../../shared/constants'
 import { LoadingSpinner } from '../../../shared/components'
 import { formatDate } from '../../../shared/utils'
+import { getStoredToken } from '../../../shared/utils'
 import Sidebar from './Sidebar'
 import StatsCard from './StatsCard'
 
@@ -18,11 +19,17 @@ const AdminDashboard = () => {
    })
    const [dashboardLoading, setDashboardLoading] = useState(true)
 
-   // Redirect if not authenticated
+   // Redirect if not authenticated (only after loading is complete)
    useEffect(() => {
-      if (!loading && !isAuthenticated) {
-         navigate(ROUTES.ADMIN.LOGIN, { replace: true })
-      }
+      // Wait longer to ensure auth state has fully propagated after login
+      // Also check localStorage token as a backup
+      const timer = setTimeout(() => {
+         const token = getStoredToken(STORAGE_KEYS.ADMIN_TOKEN)
+         if (!loading && !isAuthenticated && !token) {
+            navigate(ROUTES.ADMIN.LOGIN, { replace: true })
+         }
+      }, 500)
+      return () => clearTimeout(timer)
    }, [isAuthenticated, loading, navigate])
 
    // Fetch dashboard data

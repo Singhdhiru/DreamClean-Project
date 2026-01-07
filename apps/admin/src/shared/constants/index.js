@@ -11,10 +11,10 @@ export const ROUTES = {
   FAQ: '/faq',
   REGISTER_MAID: '/register-maid',
 
-  // Admin Routes
+  // Admin Routes (relative to basename="/admin")
   ADMIN: {
-    LOGIN: '/admin/login',
-    DASHBOARD: '/admin/dashboard',
+    LOGIN: '/login',
+    DASHBOARD: '/dashboard',
   }
 }
 

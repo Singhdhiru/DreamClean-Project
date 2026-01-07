@@ -496,6 +496,7 @@ function NavMenu({ setIsBookOpen }) {
 
       const handleClick = (e) => {
          if (onClick) {
+            e.preventDefault()
             onClick(e)
             return
          }
@@ -574,7 +575,11 @@ function NavMenu({ setIsBookOpen }) {
             to={import.meta.env.VITE_ADMIN_URL || "http://localhost:5174/admin/login"}
             isActive={false}
             cta
-            onClick={() => window.location.href = (import.meta.env.VITE_ADMIN_URL || "http://localhost:5174/admin/login")}
+            onClick={(e) => {
+               e.preventDefault()
+               const adminUrl = import.meta.env.VITE_ADMIN_URL || "http://localhost:5174/admin/login"
+               window.location.href = adminUrl
+            }}
          >
             Dashboard
          </NavItem>
@@ -855,14 +860,17 @@ export default function Navbar() {
                   <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent my-8"></div>
 
                   {/* Admin Dashboard Button */}
-                  <Link
-                     to="/admin/login"
+                  <button
+                     onClick={() => {
+                        closeMobileMenu()
+                        const adminUrl = import.meta.env.VITE_ADMIN_URL || "http://localhost:5174/admin/login"
+                        window.location.href = adminUrl
+                     }}
                      className="w-full px-6 py-4 bg-gradient-to-r from-indigo-600 to-purple-700 text-white rounded-2xl font-semibold text-center hover:shadow-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center justify-center gap-3"
-                     onClick={closeMobileMenu}
                   >
                      <span className="text-xl">🔐</span>
                      <span>Admin Dashboard</span>
-                  </Link>
+                  </button>
 
                   {/* Action Buttons */}
                   <div className="space-y-4">

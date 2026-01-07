@@ -8,7 +8,7 @@ function App() {
    return (
       <Routes>
          {/* Admin App Routes */}
-         <Route path="/admin/*" element={<AdminApp />} />
+         <Route path="/*" element={<AdminApp />} />
       </Routes>
    )
 }

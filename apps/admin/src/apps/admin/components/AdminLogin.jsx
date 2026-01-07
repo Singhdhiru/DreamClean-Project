@@ -54,11 +54,19 @@ const AdminLogin = () => {
             const message = isRegistering ? 'Registration successful! Redirecting to dashboard...' : 'Login successful! Redirecting to dashboard...'
             setSuccessMessage(message)
 
+            // Wait for state to update, then navigate
+            // Use a delay to ensure React has processed the state update
             setTimeout(() => {
+               // Try React Router navigation first
+               navigate(ROUTES.ADMIN.DASHBOARD, { replace: true })
+
+               // Fallback: Force full page navigation if React Router doesn't work
                setTimeout(() => {
-                  window.location.href=ROUTES.ADMIN.DASHBOARD
-               }, 1500)
-            }, 1500)
+                  if (window.location.pathname !== '/admin/dashboard') {
+                     window.location.href = '/admin/dashboard'
+                  }
+               }, 200)
+            }, 200)
          }
       } catch (error) {
          console.error('Login error:', error)
