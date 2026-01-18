@@ -10,7 +10,7 @@ import { getLocalities, getAvailableServices } from './location.js'
 const config = {
    // API Configuration
    api: {
-      baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000',
+      baseUrl: (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/api\/?$/, ''),
    },
 
    // Company Information
@@ -34,7 +34,7 @@ const config = {
       },
       email: {
          info: 'trilokzha456@gmail.com',
-         support:'Mumbai@gmail.com',
+         support: 'Mumbai@gmail.com',
       },
       address: {
          line1: 'Chawl No.43, Lalji, Galli Road',

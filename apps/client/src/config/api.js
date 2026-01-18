@@ -1,13 +1,15 @@
 // API Configuration
-const API_BASE_URL =
+const BASE_URL =
    import.meta.env.VITE_API_BASE_URL ||
    'https://dreamclean-project.onrender.com'
 
+const API_BASE_URL = BASE_URL.endsWith('/api') ? BASE_URL : `${BASE_URL}/api`
+
 export const API_ENDPOINTS = {
    base: API_BASE_URL,
-   maids: `${API_BASE_URL}/api/maids`,
-   bookings: `${API_BASE_URL}/api/bookings`,
-   clients: `${API_BASE_URL}/api/clients`,
+   maids: `${API_BASE_URL}/maids`,
+   bookings: `${API_BASE_URL}/bookings`,
+   clients: `${API_BASE_URL}/clients`,
 }
 
 // Common headers for API requests
