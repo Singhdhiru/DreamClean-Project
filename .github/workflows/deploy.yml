@@ -7,10 +7,10 @@ on:
     branches: [main]
 
 jobs:
-  # 1. Continuous Integration (Test & Build)
   test:
     name: Test & Build
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -25,42 +25,31 @@ jobs:
 
       # Backend Tests
       - name: Run Server Tests
-        run: |
-          cd apps/server
-          bun test
+        working-directory: apps/server
+        run: bun test
 
       # Frontend Tests (Client)
       - name: Run Client Tests
-        run: |
-          cd apps/client
-          bun run test run # 'run' ensures it doesn't watch
+        working-directory: apps/client
+        run: bun run test
 
       # Frontend Tests (Admin)
       # - name: Run Admin Tests
-      #   run: |
-      #     cd apps/admin
-      #     bun run test run
+      #   working-directory: apps/admin
+      #   run: bun run test
 
-  # 2. Continuous Deployment
   deploy:
     name: Deploy
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Deploy to Render (Backend)
-      # 1. Go to Render Dashboard -> Service -> Settings -> Build & Deploy -> Deploy Hook
-      # 2. Copy the URL and add it to GitHub Secrets as RENDER_DEPLOY_HOOK
       - name: Trigger Render Deployment
-        if: "${{ secrets.RENDER_DEPLOY_HOOK != '' }}"
+        if: ${{ secrets.RENDER_DEPLOY_HOOK != '' }}
         run: |
           echo "Triggering Render Deployment..."
-          curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
-
-      # Note for Vercel:
-      # Vercel automatically deploys when you connect your GitHub repository.
-      # You don't strictly need a GitHub Action for Vercel unless you want custom logic.
-      # If you want to force it, you can use the Vercel CLI, but the Git Integration is recommended.
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
