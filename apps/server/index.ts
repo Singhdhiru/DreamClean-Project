@@ -12,12 +12,19 @@ import maidRoutes from './routes/maidRoutes.js'
 import bookingRoutes from './routes/bookingRoutes.js'
 import adminRoutes from './routes/adminRoutes.js'
 
+import http from 'http'
+import { initSocket } from './config/socket.js'
+
 //*  ENV SETUP 
 import './config/env.js' // Load environment configuration first
 
 const app = express()
 const PORT = Number(process.env.PORT) || 3000
 const NODE_ENV = process.env.NODE_ENV || 'development'
+
+//* SERVER SETUP
+const server = http.createServer(app)
+initSocket(server)
 
 //* CONNECTION 
 connectDB()
@@ -107,7 +114,7 @@ app.use((req: Request, res: Response) => {
 })
 
 //* START 
-app.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(
     `🚀 Server running in ${NODE_ENV} mode on port ${PORT}`
   )

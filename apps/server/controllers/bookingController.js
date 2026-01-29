@@ -1,4 +1,5 @@
 import Booking from '../models/Booking.js'
+import { getIO } from '../config/socket.js';
 
 // @desc    Create a new booking
 // @route   POST /api/bookings
@@ -37,6 +38,9 @@ export const createBooking = async (req, res) => {
       })
 
       if (booking) {
+         //* Emit a WebSocket event
+         getIO().emit('new_booking', booking);
+
          res.status(201).json({
             _id: booking._id,
             services: booking.services,

@@ -1,4 +1,5 @@
 import MaidReg from '../models/MaidReg.js'
+import { getIO } from '../config/socket.js';
 
 // @desc    Register a new maid
 // @route   POST /api/maids/register
@@ -49,6 +50,9 @@ export const registerMaid = async (req, res) => {
       })
 
       if (maid) {
+         // Emit a WebSocket event
+         getIO().emit('new_maid_registration', maid);
+         
          res.status(201).json({
             _id: maid._id,
             name: maid.name,
