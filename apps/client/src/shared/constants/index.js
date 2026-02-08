@@ -1,5 +1,5 @@
 // API Constants
-export const API_BASE_URL = "/api";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 export const ADMIN_API_BASE_URL = "/api/admin";
 
 // Route Constants
