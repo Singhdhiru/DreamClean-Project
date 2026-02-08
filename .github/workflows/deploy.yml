@@ -7,9 +7,44 @@ on:
     branches: [main]
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Cache dependencies
+        uses: actions/cache@v2
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install Dependencies
+        run: bun install
+
+      - name: Run Client Lint
+        working-directory: apps/client
+        run: bun run lint
+
+      - name: Run Admin Lint
+        working-directory: apps/admin
+        run: bun run lint
+
   test:
     name: Test & Build
+    needs: lint
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [server, client, admin]
 
     steps:
       - name: Checkout Code
@@ -20,28 +55,29 @@ jobs:
         with:
           bun-version: latest
 
+      - name: Cache dependencies
+        uses: actions/cache@v2
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
       - name: Install Dependencies
         run: bun install
 
-      # Backend Tests
-      - name: Run Server Tests
-        working-directory: apps/server
-        run: bun test
-
-      # Frontend Tests (Client)
-      - name: Run Client Tests
-        working-directory: apps/client
-        run: bun run test
-
-      # Frontend Tests (Admin)
-      # - name: Run Admin Tests
-      #   working-directory: apps/admin
-      #   run: bun run test
+      - name: Run ${{ matrix.app }} Tests
+        working-directory: apps/${{ matrix.app }}
+        run: |
+          if [ "${{ matrix.app }}" = "server" ]; then
+            bun test
+          else
+            bun run test
+          fi
 
   deploy:
     name: Deploy
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
@@ -49,7 +85,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Trigger Render Deployment
-        if: ${{ secrets.RENDER_DEPLOY_HOOK != '' }}
+        if: secrets.RENDER_DEPLOY_HOOK != ''
         run: |
           echo "Triggering Render Deployment..."
           curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"

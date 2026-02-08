@@ -1,37 +1,37 @@
 // API Constants
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
-export const ADMIN_API_BASE_URL = '/api/admin'
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+export const ADMIN_API_BASE_URL = "/api/admin";
 
 // Route Constants
 export const ROUTES = {
   // Main App Routes
-  HOME: '/',
-  ABOUT: '/about',
-  CONTACT: '/contact',
-  FAQ: '/faq',
-  REGISTER_MAID: '/register-maid',
+  HOME: "/",
+  ABOUT: "/about",
+  CONTACT: "/contact",
+  FAQ: "/faq",
+  REGISTER_MAID: "/register-maid",
 
   // Admin Routes (relative to basename="/admin")
   ADMIN: {
-    LOGIN: '/login',
-    DASHBOARD: '/dashboard',
-  }
-}
+    LOGIN: "/login",
+    DASHBOARD: "/dashboard",
+  },
+};
 
 // Theme Constants
 export const THEMES = {
-  LIGHT: 'light',
-  DARK: 'dark'
-}
+  LIGHT: "light",
+  DARK: "dark",
+};
 
 // Local Storage Keys
 export const STORAGE_KEYS = {
-  THEME: 'theme',
-  ADMIN_TOKEN: 'adminToken'
-}
+  THEME: "theme",
+  ADMIN_TOKEN: "adminToken",
+};
 
 // Admin Credentials (Environment-based)
 export const ADMIN_CREDENTIALS = {
-  EMAIL: 'admin@heirmaids.com',
-  PASSWORD: 'HeirMaids@2024'
-}
+  EMAIL: "admin@heirmaids.com",
+  PASSWORD: "HeirMaids@2024",
+};

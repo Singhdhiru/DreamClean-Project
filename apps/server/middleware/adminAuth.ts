@@ -1,14 +1,14 @@
-import jwt from 'jsonwebtoken'
-import { type Request, type Response, type NextFunction } from 'express'
+import { type NextFunction, type Request, type Response } from "express";
+import jwt from "jsonwebtoken";
 
 interface JwtPayload {
-  adminId: string
+  adminId: string;
 }
 
 interface AdminRequest extends Request {
   admin?: {
-    adminId: string
-  }
+    adminId: string;
+  };
 }
 
 export const adminAuth = async (
@@ -18,53 +18,54 @@ export const adminAuth = async (
 ) => {
   try {
     // Get token from header
-    const authHeader = req.header('Authorization')
+    const authHeader = req.header("Authorization");
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         success: false,
-        message: 'No token provided or invalid format'
-      })
+        message: "No token provided or invalid format",
+      });
     }
 
-    const token = authHeader.substring(7)
+    const token = authHeader.substring(7);
 
     if (!process.env.JWT_SECRET) {
-      throw new Error('JWT_SECRET is not defined')
+      throw new Error("JWT_SECRET is not defined");
     }
 
     // Verify token
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    ) as JwtPayload
+    const decoded = jwt.verify(token, process.env.JWT_SECRET) as JwtPayload;
 
     // Attach admin info to request
     req.admin = {
-      adminId: decoded.adminId as string
-    }
+      adminId: decoded.adminId as string,
+    };
 
-    next()
+    next();
   } catch (error: any) {
-    console.error('Admin auth middleware error:', error)
-
-    if (error.name === 'JsonWebTokenError') {
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid token'
-      })
+    // Only log unexpected errors, not token expiration
+    if (error.name !== "TokenExpiredError" && error.name !== "JsonWebTokenError") {
+      console.error("Admin auth middleware error:", error);
     }
 
-    if (error.name === 'TokenExpiredError') {
+    if (error.name === "JsonWebTokenError") {
       return res.status(401).json({
         success: false,
-        message: 'Token expired'
-      })
+        message: "Invalid token",
+      });
+    }
+
+    if (error.name === "TokenExpiredError") {
+      return res.status(401).json({
+        success: false,
+        message: "Token expired",
+        expired: true,
+      });
     }
 
     return res.status(500).json({
       success: false,
-      message: 'Server error in authentication'
-    })
+      message: "Server error in authentication",
+    });
   }
-}
+};

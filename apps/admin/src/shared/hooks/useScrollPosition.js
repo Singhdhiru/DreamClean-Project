@@ -1,27 +1,27 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from "react";
 
 const useScrollPosition = () => {
-  const [scrollPosition, setScrollPosition] = useState(0)
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const position = window.scrollY
-      setScrollPosition(position)
-      setIsScrolled(position > 20)
-    }
+      const position = window.scrollY;
+      setScrollPosition(position);
+      setIsScrolled(position > 20);
+    };
 
-    window.addEventListener('scroll', handleScroll)
-    
+    window.addEventListener("scroll", handleScroll);
+
     // Call once to set initial state
-    handleScroll()
+    handleScroll();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-  return { scrollPosition, isScrolled }
-}
+  return { scrollPosition, isScrolled };
+};
 
-export default useScrollPosition
+export default useScrollPosition;

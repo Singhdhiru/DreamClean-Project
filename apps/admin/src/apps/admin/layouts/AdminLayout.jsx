@@ -1,6 +1,7 @@
-import React from 'react'
-import { Outlet } from 'react-router-dom'
-import { AdminProvider } from '../context/AdminContext'
+import React from "react";
+import { Outlet } from "react-router-dom";
+
+import { AdminProvider } from "../context/AdminContext";
 
 const AdminLayout = () => {
   return (
@@ -10,7 +11,7 @@ const AdminLayout = () => {
         <Outlet />
       </div>
     </AdminProvider>
-  )
-}
+  );
+};
 
-export default AdminLayout
+export default AdminLayout;

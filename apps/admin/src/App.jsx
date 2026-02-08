@@ -1,16 +1,19 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
 
 // Apps
-import { AdminApp } from './apps/admin'
+import { AdminApp } from "./apps/admin";
+import { SocketProvider } from "./context/SocketContext";
 
 function App() {
-   return (
+  return (
+    <SocketProvider>
       <Routes>
-         {/* Admin App Routes */}
-         <Route path="/*" element={<AdminApp />} />
+        {/* Admin App Routes */}
+        <Route path="/*" element={<AdminApp />} />
       </Routes>
-   )
+    </SocketProvider>
+  );
 }
 
-export default App
+export default App;

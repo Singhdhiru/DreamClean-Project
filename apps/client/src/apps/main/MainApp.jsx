@@ -1,13 +1,13 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
-import MainLayout from './layouts/MainLayout'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
 
+import AboutPage from "../../components/AboutPage";
+import ContactPage from "../../components/ContactPage";
+import FAQPage from "../../components/FAQPage";
 // Feature components
-import HeroSection from '../../components/HeroSection'
-import RegisterMaid from '../../components/RegisterMaid'
-import AboutPage from '../../components/AboutPage'
-import ContactPage from '../../components/ContactPage'
-import FAQPage from '../../components/FAQPage'
+import HeroSection from "../../components/HeroSection";
+import RegisterMaid from "../../components/RegisterMaid";
+import MainLayout from "./layouts/MainLayout";
 
 const MainApp = () => {
   return (
@@ -20,7 +20,7 @@ const MainApp = () => {
         <Route path="faq" element={<FAQPage />} />
       </Route>
     </Routes>
-  )
-}
+  );
+};
 
-export default MainApp
+export default MainApp;

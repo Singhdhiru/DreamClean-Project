@@ -1,19 +1,20 @@
-import express from 'express'
-import {
-   registerMaid,
-   getMaids,
-   updateMaidStatus,
-} from '../controllers/maidController.js'
+import express from "express";
 
-const router = express.Router()
+import {
+  getMaids,
+  registerMaid,
+  updateMaidStatus,
+} from "../controllers/maidController.js";
+
+const router = express.Router();
 
 // Route for maid registration (matches client: POST /api/maids/register)
-router.post('/register', registerMaid)
+router.post("/register", registerMaid);
 
 // Route to get all maids (admin access)
-router.get('/', getMaids)
+router.get("/", getMaids);
 
 // Route to update maid status (admin access)
-router.put('/:id', updateMaidStatus)
+router.put("/:id", updateMaidStatus);
 
-export default router
+export default router;

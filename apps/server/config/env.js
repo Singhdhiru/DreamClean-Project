@@ -1,16 +1,16 @@
-import dotenv from 'dotenv'
+import dotenv from "dotenv";
 
 const envFile = (() => {
   switch (process.env.NODE_ENV) {
-    case 'production':
-      return '.env.production'
-    case 'docker':
-      return '.env.docker'
+    case "production":
+      return ".env.production";
+    case "docker":
+      return ".env.docker";
     default:
-      return '.env.development'
+      return ".env.development";
   }
-})()
+})();
 
-dotenv.config({ path: envFile })
+dotenv.config({ path: envFile });
 
-console.log(`🌍 Using env file: ${envFile}`)
+console.log(`🌍 Using env file: ${envFile}`);

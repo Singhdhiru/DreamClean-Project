@@ -4,15 +4,15 @@ The modern, customer-facing frontend for the Heir-Maids platform. Built with **R
 
 ## 🛠 Tech Stack
 
-| Category | Technology | Description |
-|----------|------------|-------------|
-| **Framework** | [React 19](https://react.dev) | UI Library |
-| **Build Tool** | [Vite](https://vitejs.dev) | Next Generation Frontend Tooling |
-| **Styling** | [TailwindCSS v4](https://tailwindcss.com) | Utility-first CSS Framework |
-| **Icons** | [Lucide React](https://lucide.dev) | Beautiful & consistent icons |
-| **HTTP Client** | [Axios](https://axios-http.com) | Promise based HTTP client |
-| **Routing** | [React Router v7](https://reactrouter.com) | Client-side routing |
-| **Testing** | [Vitest](https://vitest.dev) | Blazing Fast Unit Test Framework |
+| Category        | Technology                                 | Description                      |
+| --------------- | ------------------------------------------ | -------------------------------- |
+| **Framework**   | [React 19](https://react.dev)              | UI Library                       |
+| **Build Tool**  | [Vite](https://vitejs.dev)                 | Next Generation Frontend Tooling |
+| **Styling**     | [TailwindCSS v4](https://tailwindcss.com)  | Utility-first CSS Framework      |
+| **Icons**       | [Lucide React](https://lucide.dev)         | Beautiful & consistent icons     |
+| **HTTP Client** | [Axios](https://axios-http.com)            | Promise based HTTP client        |
+| **Routing**     | [React Router v7](https://reactrouter.com) | Client-side routing              |
+| **Testing**     | [Vitest](https://vitest.dev)               | Blazing Fast Unit Test Framework |
 
 ## 📂 Project Structure
 
@@ -37,24 +37,27 @@ apps/client/
 
 Create a `.env` file in the root of `apps/client` with the following variables:
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable            | Description            | Default                     |
+| ------------------- | ---------------------- | --------------------------- |
 | `VITE_API_BASE_URL` | URL of the backend API | `http://localhost:4000/api` |
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - **Bun** (v1.0+) or Node.js (v18+)
 - Backend server running on port 4000
 
 ### Installation
 
 1.  Navigate to the client directory:
+
     ```bash
     cd apps/client
     ```
 
 2.  Install dependencies:
+
     ```bash
     bun install
     ```
@@ -67,16 +70,18 @@ Create a `.env` file in the root of `apps/client` with the following variables:
 ### Running the App
 
 - **Development Mode**:
-    ```bash
-    bun run dev
-    ```
-    App runs on `http://localhost:5173`.
+
+  ```bash
+  bun run dev
+  ```
+
+  App runs on `http://localhost:5173`.
 
 - **Production Build**:
-    ```bash
-    bun run build
-    bun run preview
-    ```
+  ```bash
+  bun run build
+  bun run preview
+  ```
 
 ## 🧪 Testing
 
@@ -91,6 +96,7 @@ bun run test --ui
 ```
 
 ## 🧩 Key Features
+
 - **Responsive Design**: Mobile-first approach using TailwindCSS.
 - **Dynamic Booking**: Interactive forms for scheduling services.
 - **Real-time Validation**: Instant feedback on user inputs.

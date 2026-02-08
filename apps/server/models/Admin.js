@@ -1,58 +1,61 @@
-import mongoose from 'mongoose'
-import bcrypt from 'bcryptjs'
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
 
-const adminSchema = new mongoose.Schema({
-   email: {
+const adminSchema = new mongoose.Schema(
+  {
+    email: {
       type: String,
       required: true,
       unique: true,
       lowercase: true,
-      trim: true
-   },
-   password: {
+      trim: true,
+    },
+    password: {
       type: String,
       required: true,
-      minlength: 6
-   },
-   role: {
+      minlength: 6,
+    },
+    role: {
       type: String,
-      default: 'admin',
-      enum: ['admin', 'super-admin']
-   },
-   isActive: {
+      default: "admin",
+      enum: ["admin", "super-admin"],
+    },
+    isActive: {
       type: Boolean,
-      default: true
-   },
-   lastLogin: {
-      type: Date
-   }
-}, {
-   timestamps: true
-})
+      default: true,
+    },
+    lastLogin: {
+      type: Date,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
 // Hash password before saving
-adminSchema.pre('save', async function(next) {
-   if (!this.isModified('password')) return next()
-   
-   try {
-      const salt = await bcrypt.genSalt(12)
-      this.password = await bcrypt.hash(this.password, salt)
-      next()
-   } catch (error) {
-      next(error)
-   }
-})
+adminSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+
+  try {
+    const salt = await bcrypt.genSalt(12);
+    this.password = await bcrypt.hash(this.password, salt);
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Compare password method
-adminSchema.methods.comparePassword = async function(candidatePassword) {
-   return await bcrypt.compare(candidatePassword, this.password)
-}
+adminSchema.methods.comparePassword = async function (candidatePassword) {
+  return await bcrypt.compare(candidatePassword, this.password);
+};
 
 // Remove password from JSON output
-adminSchema.methods.toJSON = function() {
-   const admin = this.toObject()
-   delete admin.password
-   return admin
-}
+adminSchema.methods.toJSON = function () {
+  const admin = this.toObject();
+  delete admin.password;
+  return admin;
+};
 
-export default mongoose.model('Admin', adminSchema)
+export default mongoose.model("Admin", adminSchema);

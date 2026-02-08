@@ -1,16 +1,20 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
 
 // Apps
-import { MainApp } from './apps/main'
+import AdminApp from "./apps/admin/AdminApp";
+import { MainApp } from "./apps/main";
 
 function App() {
-   return (
-      <Routes>
-         {/* Main App Routes */}
-         <Route path="/*" element={<MainApp />} />
-      </Routes>
-   )
+  return (
+    <Routes>
+      {/* Admin App Routes */}
+      <Route path="/admin/*" element={<AdminApp />} />
+      
+      {/* Main App Routes */}
+      <Route path="/*" element={<MainApp />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
