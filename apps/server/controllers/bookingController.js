@@ -60,7 +60,10 @@ export const createBooking = async (req, res) => {
       res.status(400).json({ message: "Invalid booking data" });
     }
   } catch (error) {
-    console.error(`Error in booking creation: ${error.message}`);
+    // Only log errors in non-test environments
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error in booking creation: ${error.message}`);
+    }
 
     // Handle validation errors
     if (error.name === "ValidationError") {
@@ -89,7 +92,9 @@ export const getBookings = async (req, res) => {
 
     res.json(bookings);
   } catch (error) {
-    console.error(`Error fetching bookings: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error fetching bookings: ${error.message}`);
+    }
     res.status(500).json({
       message: "Server error",
       error: error.message,
@@ -110,7 +115,9 @@ export const getBookingById = async (req, res) => {
 
     res.json(booking);
   } catch (error) {
-    console.error(`Error fetching booking: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error fetching booking: ${error.message}`);
+    }
     res.status(500).json({
       message: "Server error",
       error: error.message,
@@ -157,7 +164,9 @@ export const updateBookingStatus = async (req, res) => {
       message: "Booking status updated successfully",
     });
   } catch (error) {
-    console.error(`Error updating booking status: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error updating booking status: ${error.message}`);
+    }
     res.status(500).json({
       message: "Server error",
       error: error.message,
@@ -180,7 +189,9 @@ export const deleteBooking = async (req, res) => {
 
     res.json({ message: "Booking deleted successfully" });
   } catch (error) {
-    console.error(`Error deleting booking: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error deleting booking: ${error.message}`);
+    }
     res.status(500).json({
       message: "Server error",
       error: error.message,

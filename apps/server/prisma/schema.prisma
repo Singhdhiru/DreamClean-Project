@@ -1,32 +1,38 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "mongodb"
+  url      = env("DATABASE_URL")
 }
 
 model Admin {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  email     String   @unique
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  email     String    @unique
   password  String
-  role      String   @default("admin")
-  isActive  Boolean  @default(true)
+  role      String    @default("admin") // admin, super-admin
+  isActive  Boolean   @default(true)
   lastLogin DateTime?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("admins")
 }
 
 model Booking {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
   services        String[]
-  customerDetails Json
-  preferences     Json
-  status          String   @default("pending")
+  customerDetails Json     // { name, phone, email, city, locality }
+  preferences     Json     // { timing, minSalary }
+  status          String   @default("pending") // pending, confirmed, in_progress, completed, cancelled
   bookingDate     DateTime @default(now())
   notes           String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@map("bookings")
 }
 
 model MaidReg {
@@ -37,9 +43,11 @@ model MaidReg {
   aadharNumber     String   @unique
   pincode          String
   locality         String
-  services         String[]
-  status           String   @default("pending")
+  services         String[] // Full-Time Maid, Part-Time Maid, Cook, Babysitter, Elderly Care, Japa Maid, Driver
+  status           String   @default("pending") // pending, approved, rejected, active
   registrationDate DateTime @default(now())
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+
+  @@map("maidregs")
 }

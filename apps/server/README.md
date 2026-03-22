@@ -1,146 +1,250 @@
-# 🚀 Heir-Maids Server
+# Heir-Maids Server
 
-The robust backend API for the Heir-Maids platform, built with **Express** and **TypeScript**, running on the **Bun** runtime. It powers both the Customer Client and Admin Dashboard.
+Backend API server for the Heir-Maids platform built with Bun, Express, MongoDB, and Prisma.
 
-## 🛠 Tech Stack
+## 🚀 Quick Start
 
-| Category       | Technology                                   | Description                                    |
-| -------------- | -------------------------------------------- | ---------------------------------------------- |
-| **Runtime**    | [Bun](https://bun.sh)                        | High-performance JavaScript runtime            |
-| **Framework**  | [Express](https://expressjs.com)             | Fast, unopinionated web framework              |
-| **Language**   | [TypeScript](https://www.typescriptlang.org) | Static typing for better developer experience  |
-| **Database**   | [MongoDB](https://www.mongodb.com)           | NoSQL database for flexible data storage       |
-| **ORM**        | [Mongoose](https://mongoosejs.com)           | Elegant object modeling for Node.js            |
-| **Auth**       | [JWT](https://jwt.io)                        | Stateless authentication using JSON Web Tokens |
-| **Validation** | [Zod](https://zod.dev) / Manual              | Request data validation                        |
+```bash
+# Install dependencies
+bun install
 
-## 📂 Project Structure
+# Start development server
+bun run dev
+
+# Run tests
+bun test
+
+# Build for production
+bun run build
+```
+
+## 📁 Project Structure
 
 ```
 apps/server/
-├── 📂 config/             # Configuration files (DB, CORS, Env)
-├── 📂 controllers/        # Business logic for requests
+├── config/              # Configuration files
+│   ├── Cors.js         # CORS settings
+│   ├── Db.js           # MongoDB connection
+│   ├── env.js          # Environment loader
+│   └── socket.js       # Socket.IO setup
+├── controllers/        # Request handlers
 │   ├── adminController.ts
 │   ├── bookingController.js
-│   └── maidController.js
-├── 📂 models/             # Mongoose database schemas
-│   ├── Admin.ts
+│   ├── maidController.js
+│   ├── bookingController.prisma.ts  # Prisma version
+│   └── maidController.prisma.ts     # Prisma version
+├── middleware/         # Express middleware
+│   └── adminAuth.ts   # Admin authentication
+├── models/            # Mongoose models
+│   ├── Admin.js
 │   ├── Booking.js
-│   └── Maid.js
-├── 📂 routes/             # API route definitions
+│   └── MaidReg.js
+├── routes/            # API routes
 │   ├── adminRoutes.ts
 │   ├── bookingRoutes.js
 │   └── maidRoutes.js
-├── 📂 tests/              # Integration and unit tests
-├── 📄 index.ts            # Application entry point
-└── 📄 package.json        # Dependencies and scripts
+├── prisma/            # Prisma schema
+│   └── schema.prisma
+├── lib/               # Utilities
+│   └── prisma.ts     # Prisma client
+├── tests/             # Test files
+│   ├── helpers/      # Test utilities
+│   ├── admin.test.ts
+│   ├── maids.test.ts
+│   └── bookings.test.ts
+├── docs/              # Documentation
+│   ├── PRISMA.md
+│   ├── PRISMA_SETUP.md
+│   ├── PRISMA_QUICK_START.md
+│   ├── PRISMA_MIGRATION.md
+│   └── PRISMA_README.md
+├── scripts/           # Utility scripts
+│   ├── test-prisma-connection.ts
+│   └── example-script.ts
+└── index.ts           # Entry point
 ```
 
-## ⚙️ Environment Variables
+## 🔧 Environment Variables
 
-Create a `.env` file in the root of `apps/server` with the following variables:
+Create `.env.development` file:
 
-| Variable         | Description                                    | Default       |
-| ---------------- | ---------------------------------------------- | ------------- |
-| `PORT`           | Port number for the server                     | `4000`        |
-| `NODE_ENV`       | Environment mode (`development`, `production`) | `development` |
-| `MONGO_URI`      | Connection string for MongoDB                  | -             |
-| `JWT_SECRET`     | Secret key for signing JWT tokens              | -             |
-| `ADMIN_EMAIL`    | Default admin email for seeding                | -             |
-| `ADMIN_PASSWORD` | Default admin password for seeding             | -             |
+```env
+NODE_ENV=development
+PORT=4000
+MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/database
+DATABASE_URL=mongodb+srv://user:pass@cluster.mongodb.net/database
+JWT_SECRET=your_jwt_secret
+CORS_ORIGIN=http://localhost:5173
 
-## 🚀 Getting Started
+# Admin Credentials
+ADMIN_CREDENTIALS_EMAIL=admin@heirmaids.com
+ADMIN_CREDENTIALS_PASSWORD=HeirMaids@2024
+ADMIN_ROLE=super-admin
+ADMIN_ID=admin-123
+```
 
-### Prerequisites
+## 📡 API Endpoints
 
-- **Bun** (v1.0+) installed
-- **MongoDB** running locally or a cloud URI
+### Admin
+- `POST /api/admin/login` - Admin login
+- `POST /api/admin/register` - Admin registration
+- `GET /api/admin/profile` - Get admin profile
+- `GET /api/admin/verify` - Verify token
 
-### Installation
+### Maids
+- `GET /api/maids` - Get all maids
+- `POST /api/maids/register` - Register new maid
+- `PUT /api/maids/:id` - Update maid status
 
-1.  Navigate to the server directory:
-
-    ```bash
-    cd apps/server
-    ```
-
-2.  Install dependencies:
-
-    ```bash
-    bun install
-    ```
-
-3.  Set up environment variables:
-    ```bash
-    cp .env.example .env
-    # Edit .env with your credentials
-    ```
-
-### Running the Server
-
-- **Development Mode** (with hot reload):
-
-  ```bash
-  bun run dev
-  ```
-
-  Server runs on `http://localhost:4000`.
-
-- **Production Mode**:
-
-  ```bash
-  bun run start
-  ```
-
-- **Docker Mode**:
-  ```bash
-  bun run start:docker
-  ```
-
-## � API Endpoints
-
-### 🛡️ Admin (`/api/admin`)
-
-- `POST /login` - Admin login
-- `POST /register` - Register new admin
-- `GET /profile` - Get admin profile (Protected)
-
-### 🧹 Maids (`/api/maids`)
-
-- `GET /` - List all maids (Public/Filtered)
-- `POST /register` - Register a new maid
-- `GET /:id` - Get maid details
-- `PUT /:id/status` - Update maid status (Admin)
-
-### 📅 Bookings (`/api/bookings`)
-
-- `POST /` - Create a new booking
-- `GET /` - List all bookings (Admin)
-- `GET /:id` - Get booking details
-- `PUT /:id/status` - Update booking status (Admin)
-
-### 🏥 Health Check
-
-- `GET /` - Server status
-- `GET /test/hello` - Simple connectivity test
+### Bookings
+- `GET /api/bookings` - Get all bookings
+- `POST /api/bookings` - Create new booking
+- `GET /api/bookings/:id` - Get booking by ID
+- `PUT /api/bookings/:id` - Update booking status
+- `DELETE /api/bookings/:id` - Delete booking
 
 ## 🧪 Testing
-
-We use **Bun's native test runner** combined with **Supertest** for integration testing.
 
 ```bash
 # Run all tests
 bun test
 
 # Run specific test file
-bun test tests/health.test.ts
+bun test tests/admin.test.ts
+
+# Watch mode
+bun test --watch
+
+# With coverage
+bun test --coverage
 ```
 
-## 🐳 Docker Support
+See `tests/README.md` for detailed testing documentation.
 
-The server is containerized using the root `Dockerfile`.
-To run via Docker Compose from the project root:
+## 🗄️ Database
+
+### Mongoose (Current)
+Currently using Mongoose for MongoDB operations.
+
+### Prisma (Available)
+Prisma is set up and ready to use. See `docs/PRISMA.md` for migration guide.
 
 ```bash
-docker-compose up server
+# Generate Prisma client
+bun run prisma:generate
+
+# Open Prisma Studio
+bun run prisma:studio
+
+# Test connection
+bun run scripts/test-prisma-connection.ts
 ```
+
+## 🔌 Socket.IO
+
+Real-time events:
+- `new_booking` - Emitted when new booking is created
+- `new_maid_registration` - Emitted when new maid registers
+
+## 🛠️ Development
+
+### Available Scripts
+
+```bash
+# Development
+bun run dev              # Start dev server with watch mode
+
+# Production
+bun run start            # Start production server
+bun run start:docker     # Start in Docker environment
+
+# Testing
+bun test                 # Run tests
+bun run prisma:generate  # Generate Prisma client
+bun run prisma:studio    # Open Prisma Studio
+
+# Utilities
+bun run prisma:format    # Format Prisma schema
+```
+
+### Environment Modes
+
+- `development` - Local development with hot reload
+- `production` - Production deployment
+- `docker` - Docker container environment
+
+## 📦 Dependencies
+
+### Core
+- `express` - Web framework
+- `bun` - JavaScript runtime
+- `mongoose` - MongoDB ODM
+- `@prisma/client` - Prisma ORM
+
+### Authentication
+- `jsonwebtoken` - JWT tokens
+- `bcryptjs` - Password hashing
+
+### Real-time
+- `socket.io` - WebSocket communication
+
+### Utilities
+- `cors` - CORS middleware
+- `dotenv` - Environment variables
+
+## 🚢 Deployment
+
+### Render.com
+
+1. Set environment variables in Render dashboard
+2. Build command: `cd apps/server && bun install && bun run prisma:generate`
+3. Start command: `bun run start`
+
+### Docker
+
+```bash
+# Build
+docker compose build server
+
+# Run
+docker compose up server
+```
+
+## 📚 Documentation
+
+- `docs/PRISMA.md` - Prisma overview
+- `docs/PRISMA_SETUP.md` - Detailed Prisma setup
+- `docs/PRISMA_QUICK_START.md` - Quick Prisma reference
+- `docs/PRISMA_MIGRATION.md` - Migration from Mongoose
+- `tests/README.md` - Testing guide
+
+## 🔐 Security
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- CORS configuration
+- Environment-based secrets
+- Admin-only routes protected
+
+## 🐛 Debugging
+
+See `.vscode/DEBUG_GUIDE.md` in project root for debugging setup.
+
+## 📝 License
+
+Private project for Heir-Maids platform.
+
+## 🤝 Contributing
+
+1. Create feature branch
+2. Make changes
+3. Run tests: `bun test`
+4. Submit pull request
+
+## 📞 Support
+
+For issues or questions, contact the development team.
+
+---
+
+**Built with ❤️ using Bun, Express, MongoDB, and Prisma**

@@ -64,7 +64,9 @@ export const registerMaid = async (req, res) => {
       res.status(400).json({ message: "Invalid maid data" });
     }
   } catch (error) {
-    console.error(`Error in maid registration: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error in maid registration: ${error.message}`);
+    }
 
     // Handle validation errors
     if (error.name === "ValidationError") {
@@ -87,7 +89,9 @@ export const getMaids = async (req, res) => {
     const maids = await MaidReg.find({}).sort({ createdAt: -1 });
     res.json(maids);
   } catch (error) {
-    console.error(`Error fetching maids: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error fetching maids: ${error.message}`);
+    }
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
@@ -113,7 +117,9 @@ export const updateMaidStatus = async (req, res) => {
       res.status(404).json({ message: "Maid not found" });
     }
   } catch (error) {
-    console.error(`Error updating maid status: ${error.message}`);
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(`Error updating maid status: ${error.message}`);
+    }
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
