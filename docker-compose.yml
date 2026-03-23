@@ -24,8 +24,8 @@ services:
       environment:
          NODE_ENV: development
          PORT: 4000
-         MONGO_URI: mongodb://mongo:27017/heir-maids-docker
-         DATABASE_URL: mongodb://mongo:27017/heir-maids-docker
+         MONGO_URI: mongodb+srv://Dhiraj2002q:Dhiraj2002q@cluster0.clrcipt.mongodb.net/heir-maids-dev?retryWrites=true&w=majority&appName=Cluster0
+         DATABASE_URL: mongodb+srv://Dhiraj2002q:Dhiraj2002q@cluster0.clrcipt.mongodb.net/heir-maids-dev?retryWrites=true&w=majority&appName=Cluster0
       depends_on:
          - mongo
 
