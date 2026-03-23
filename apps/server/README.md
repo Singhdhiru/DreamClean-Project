@@ -1,6 +1,6 @@
 # Heir-Maids Server
 
-Backend API server for the Heir-Maids platform built with Bun, Express, MongoDB, and Prisma.
+Backend API server for the Heir-Maids platform built with Bun, Express, and MongoDB.
 
 ## 🚀 Quick Start
 
@@ -31,8 +31,6 @@ apps/server/
 │   ├── adminController.ts
 │   ├── bookingController.js
 │   ├── maidController.js
-│   ├── bookingController.prisma.ts  # Prisma version
-│   └── maidController.prisma.ts     # Prisma version
 ├── middleware/         # Express middleware
 │   └── adminAuth.ts   # Admin authentication
 ├── models/            # Mongoose models
@@ -43,24 +41,12 @@ apps/server/
 │   ├── adminRoutes.ts
 │   ├── bookingRoutes.js
 │   └── maidRoutes.js
-├── prisma/            # Prisma schema
-│   └── schema.prisma
-├── lib/               # Utilities
-│   └── prisma.ts     # Prisma client
 ├── tests/             # Test files
 │   ├── helpers/      # Test utilities
 │   ├── admin.test.ts
 │   ├── maids.test.ts
 │   └── bookings.test.ts
-├── docs/              # Documentation
-│   ├── PRISMA.md
-│   ├── PRISMA_SETUP.md
-│   ├── PRISMA_QUICK_START.md
-│   ├── PRISMA_MIGRATION.md
-│   └── PRISMA_README.md
 ├── scripts/           # Utility scripts
-│   ├── test-prisma-connection.ts
-│   └── example-script.ts
 └── index.ts           # Entry point
 ```
 
@@ -72,7 +58,6 @@ Create `.env.development` file:
 NODE_ENV=development
 PORT=4000
 MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/database
-DATABASE_URL=mongodb+srv://user:pass@cluster.mongodb.net/database
 JWT_SECRET=your_jwt_secret
 CORS_ORIGIN=http://localhost:5173
 
@@ -126,20 +111,6 @@ See `tests/README.md` for detailed testing documentation.
 ### Mongoose (Current)
 Currently using Mongoose for MongoDB operations.
 
-### Prisma (Available)
-Prisma is set up and ready to use. See `docs/PRISMA.md` for migration guide.
-
-```bash
-# Generate Prisma client
-bun run prisma:generate
-
-# Open Prisma Studio
-bun run prisma:studio
-
-# Test connection
-bun run scripts/test-prisma-connection.ts
-```
-
 ## 🔌 Socket.IO
 
 Real-time events:
@@ -160,11 +131,9 @@ bun run start:docker     # Start in Docker environment
 
 # Testing
 bun test                 # Run tests
-bun run prisma:generate  # Generate Prisma client
-bun run prisma:studio    # Open Prisma Studio
 
 # Utilities
-bun run prisma:format    # Format Prisma schema
+bun run build            # Build server
 ```
 
 ### Environment Modes
@@ -179,7 +148,6 @@ bun run prisma:format    # Format Prisma schema
 - `express` - Web framework
 - `bun` - JavaScript runtime
 - `mongoose` - MongoDB ODM
-- `@prisma/client` - Prisma ORM
 
 ### Authentication
 - `jsonwebtoken` - JWT tokens
@@ -197,7 +165,7 @@ bun run prisma:format    # Format Prisma schema
 ### Render.com
 
 1. Set environment variables in Render dashboard
-2. Build command: `cd apps/server && bun install && bun run prisma:generate`
+2. Build command: `cd apps/server && bun install && bun run build`
 3. Start command: `bun run start`
 
 ### Docker
@@ -212,10 +180,6 @@ docker compose up server
 
 ## 📚 Documentation
 
-- `docs/PRISMA.md` - Prisma overview
-- `docs/PRISMA_SETUP.md` - Detailed Prisma setup
-- `docs/PRISMA_QUICK_START.md` - Quick Prisma reference
-- `docs/PRISMA_MIGRATION.md` - Migration from Mongoose
 - `tests/README.md` - Testing guide
 
 ## 🔐 Security
@@ -247,4 +211,4 @@ For issues or questions, contact the development team.
 
 ---
 
-**Built with ❤️ using Bun, Express, MongoDB, and Prisma**
+**Built with ❤️ using Bun, Express, and MongoDB**

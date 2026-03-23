@@ -9,8 +9,7 @@
   "extensions": [
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "bradlc.vscode-tailwindcss",
-    "prisma.prisma"
+    "bradlc.vscode-tailwindcss"
   ],
   "postCreateCommand": "bun install",
   "remoteUser": "root",

@@ -267,7 +267,7 @@ cd apps/server && bun test
 ## 🎉 Next Steps
 
 1. Add integration tests for Socket.IO
-2. Add tests for Prisma controllers
+2. Add more controller integration tests
 3. Add performance/load tests
 4. Add E2E tests with frontend
 5. Set up test coverage reporting
