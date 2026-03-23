@@ -9,6 +9,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: dreamclean-main
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,18 +28,22 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        working-directory: apps/server
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          bunx prisma generate
 
       - name: Build server
-        run: |
-          cd apps/server
-          bun run prisma:generate
-          bun run build
+        working-directory: apps/server
+        run: bun run build
 
       - name: Run tests
-        run: |
-          cd apps/server
-          NODE_ENV=test bun test
+        working-directory: apps/server
+        run: NODE_ENV=test bun test
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -43,8 +51,8 @@ jobs:
           name: bun-app
           path: |
             apps/server
-            package.json
             bun.lock
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
@@ -58,7 +66,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: bun-app
-      
+          path: .
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
@@ -66,11 +75,11 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_27B7DC5EE10344CD8254092DEC41DE47 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_272CA621CD4B42918A560DCAB9B8D725 }}
 
-      - name: 'Deploy to Azure Web App'
+      - name: "Deploy to Azure Web App"
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'DreamClean-Project'
-          slot-name: 'Production'
-          package: .
-          startup-command: 'cd apps/server && bun run start'
+          app-name: "DreamClean-Project"
+          slot-name: "Production"
+          package: ./apps/server
+          startup-command: "bun run start"
