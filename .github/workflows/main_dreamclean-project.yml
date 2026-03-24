@@ -37,7 +37,7 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Build server
         working-directory: apps/server
@@ -47,8 +47,13 @@ jobs:
         working-directory: apps/server
         env:
           NODE_ENV: development
-          MONGO_URI: ${{ secrets.MONGO_URI }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          MONGO_URI: mongodb+srv://Dhiraj2002q:Dhiraj2002q@cluster0.clrcipt.mongodb.net/heir-maids-dev?retryWrites=true&w=majority&appName=Cluster0
+          JWT_SECRET: ci-test-secret
+          CORS_ORIGIN: http://localhost:5173,http://localhost:5174
+          ADMIN_CREDENTIALS_EMAIL: admin@heirmaids.com
+          ADMIN_CREDENTIALS_PASSWORD: HeirMaids@2024
+          ADMIN_ROLE: super-admin
+          ADMIN_ID: admin-123
         run: bun test
 
       - name: Upload artifact for deployment job
@@ -56,6 +61,7 @@ jobs:
         with:
           name: bun-app
           path: |
+            package.json
             apps/server
             bun.lock
           if-no-files-found: error
@@ -79,7 +85,7 @@ jobs:
           host: ${{ secrets.AZURE_VM_HOST }}
           username: ${{ secrets.AZURE_VM_USER }}
           key: ${{ secrets.AZURE_VM_SSH_KEY }}
-          source: "apps/server,bun.lock"
+          source: "package.json,apps/server,bun.lock"
           target: ${{ secrets.AZURE_VM_APP_PATH }}
 
       - name: Deploy on Azure VM
@@ -90,12 +96,13 @@ jobs:
           key: ${{ secrets.AZURE_VM_SSH_KEY }}
           script: |
             set -e
-            cd "${{ secrets.AZURE_VM_APP_PATH }}/apps/server"
-            bun install
+            cd "${{ secrets.AZURE_VM_APP_PATH }}"
+            bun install --frozen-lockfile
+            cd apps/server
             bun run build
 
             if command -v pm2 >/dev/null 2>&1; then
-              pm2 describe dreamclean-server >/dev/null 2>&1 && pm2 restart dreamclean-server || pm2 start "bun run start" --name dreamclean-server
+              pm2 describe dreamclean-server >/dev/null 2>&1 && pm2 restart dreamclean-server --update-env || pm2 start "bun run start" --name dreamclean-server
               pm2 save
             else
               pkill -f "bun run start" || true
