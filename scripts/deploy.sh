@@ -15,7 +15,15 @@ bun run scripts/prepare-production.js
 
 # Build the client application
 echo "Building client application..."
-cd packages/client
+cd apps/client
+bun run build
+
+# Return to root directory
+cd ../..
+
+# Build the admin application
+echo "Building admin application..."
+cd apps/admin
 bun run build
 
 # Return to root directory
@@ -39,4 +47,4 @@ echo "Your application is now ready for production deployment."
 echo "Next steps:"
 echo "1. Upload the built files to your production server"
 echo "2. Set up your production environment variables"
-echo "3. Start the server with 'NODE_ENV=production bun run start'"
+echo "3. Start the server with 'bun run --cwd apps/server start'"

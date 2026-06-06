@@ -12,18 +12,18 @@ const StatsCard = ({ title, value, icon, color, trend }) => {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-      <div className="flex items-center justify-between">
-        <div>
+    <div className="min-w-0 rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5 dark:border-gray-700 dark:bg-gray-800">
+      <div className="flex min-w-0 items-start justify-between gap-3">
+        <div className="min-w-0">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
             {title}
           </p>
-          <h3 className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">
+          <h3 className="mt-1 truncate text-2xl font-bold text-gray-900 dark:text-white">
             {value}
           </h3>
           {trend && (
             <p
-              className={`mt-1 text-xs font-medium ${trend > 0 ? "text-green-600" : "text-red-600"}`}
+              className={`mt-1 text-xs font-medium leading-5 ${trend > 0 ? "text-green-600" : "text-red-600"}`}
             >
               {trend > 0 ? "+" : ""}
               {trend}% from last month
@@ -31,7 +31,7 @@ const StatsCard = ({ title, value, icon, color, trend }) => {
           )}
         </div>
         <div
-          className={`rounded-xl p-3 ${colorClasses[color] || colorClasses.blue}`}
+          className={`shrink-0 rounded-lg p-2.5 ${colorClasses[color] || colorClasses.blue}`}
         >
           {icon}
         </div>

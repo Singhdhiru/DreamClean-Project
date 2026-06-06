@@ -32,7 +32,7 @@ apiClient.interceptors.response.use(
     if (error.response?.status === 401) {
       // Handle unauthorized access
       localStorage.removeItem(STORAGE_KEYS.ADMIN_TOKEN);
-      window.location.href = "/admin/login";
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }

@@ -4,13 +4,19 @@ concurrently([
   {
     command: "bun run dev",
     name: "server",
-    cwd: "packages/server",
+    cwd: "apps/server",
     prefixColor: "cyan",
   },
   {
     command: "bun run dev",
     name: "client",
-    cwd: "packages/client",
+    cwd: "apps/client",
     prefixColor: "green",
+  },
+  {
+    command: "bun run dev",
+    name: "admin",
+    cwd: "apps/admin",
+    prefixColor: "magenta",
   },
 ]);

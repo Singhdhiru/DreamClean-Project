@@ -8,8 +8,14 @@ export const useSocket = () => {
   return useContext(SocketContext);
 };
 
+const SOCKET_URL = (
+  import.meta.env.VITE_SOCKET_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://localhost:4000"
+).replace(/\/api\/?$/, "");
+
 export const SocketProvider = ({ children }) => {
-  const socket = useMemo(() => io("http://localhost:3000"), []); // Adjust the URL to your server's address
+  const socket = useMemo(() => io(SOCKET_URL), []);
 
   useEffect(() => {
     // Optional: Add logging to confirm connection

@@ -29,11 +29,15 @@ const AdminLogin = () => {
     }
   }, [isAuthenticated, loading, navigate]);
 
-  // Clear error when component mounts or mode changes
+  // Clear messages when mode changes
   useEffect(() => {
     clearError();
-    setSuccessMessage("");
   }, [isRegistering, clearError]);
+
+  // Reset success message separately
+  useEffect(() => {
+    return () => setSuccessMessage("");
+  }, [isRegistering]);
 
   const handleChange = (e) => {
     setFormData({
@@ -70,8 +74,8 @@ const AdminLogin = () => {
 
           // Fallback: Force full page navigation if React Router doesn't work
           setTimeout(() => {
-            if (window.location.pathname !== "/admin/dashboard") {
-              window.location.href = "/admin/dashboard";
+            if (window.location.pathname !== ROUTES.ADMIN.DASHBOARD) {
+              window.location.href = ROUTES.ADMIN.DASHBOARD;
             }
           }, 200);
         }, 200);

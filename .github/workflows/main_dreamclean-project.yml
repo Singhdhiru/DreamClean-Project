@@ -83,8 +83,10 @@ jobs:
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AZURE_VM_HOST }}
+          port: ${{ secrets.AZURE_VM_PORT }}
           username: ${{ secrets.AZURE_VM_USER }}
           key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          passphrase: ${{ secrets.AZURE_VM_SSH_PASSPHRASE }}
           source: "package.json,apps/server,bun.lock"
           target: ${{ secrets.AZURE_VM_APP_PATH }}
 
@@ -92,8 +94,10 @@ jobs:
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AZURE_VM_HOST }}
+          port: ${{ secrets.AZURE_VM_PORT }}
           username: ${{ secrets.AZURE_VM_USER }}
           key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          passphrase: ${¸
           script: |
             set -e
             cd "${{ secrets.AZURE_VM_APP_PATH }}"

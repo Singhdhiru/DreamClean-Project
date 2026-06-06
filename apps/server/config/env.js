@@ -6,6 +6,8 @@ const envFile = (() => {
       return ".env.production";
     case "docker":
       return ".env.docker";
+    case "test":
+      return ".env.test";
     default:
       return ".env.development";
   }

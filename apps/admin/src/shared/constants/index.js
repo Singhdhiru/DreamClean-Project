@@ -1,5 +1,9 @@
 // API Constants
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL || "/api";
+const normalizedApiBaseUrl = configuredApiBaseUrl.replace(/\/$/, "");
+export const API_BASE_URL = normalizedApiBaseUrl.endsWith("/api")
+  ? normalizedApiBaseUrl
+  : `${normalizedApiBaseUrl}/api`;
 export const ADMIN_API_BASE_URL = "/api/admin";
 
 // Route Constants
@@ -11,7 +15,6 @@ export const ROUTES = {
   FAQ: "/faq",
   REGISTER_MAID: "/register-maid",
 
-  // Admin Routes (relative to basename="/admin")
   ADMIN: {
     LOGIN: "/login",
     DASHBOARD: "/dashboard",

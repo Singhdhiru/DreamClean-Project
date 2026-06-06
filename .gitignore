@@ -55,3 +55,4 @@ coverage/
 *.md
 !README.md
 !apps/**/README.md
+.vercel

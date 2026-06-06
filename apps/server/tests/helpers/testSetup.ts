@@ -3,7 +3,7 @@
  * Handles database connection and common setup tasks
  */
 
-import connectDB from "../../config/Db";
+import connectDB from "../../config/Db.js";
 
 export async function setupTestDatabase() {
   // Connect to MongoDB

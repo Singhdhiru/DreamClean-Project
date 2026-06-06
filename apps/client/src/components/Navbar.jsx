@@ -2,10 +2,74 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import logo from "../assets/logo.jpeg";
+import { ADMIN_URL } from "../config/admin";
 import BookNowModal from "./BookNowModal";
 
+// Nav Item Component - declared outside to avoid recreation on each render
+function NavItem({
+  to,
+  sectionId,
+  children,
+  isActive = false,
+  cta = false,
+  onClick,
+  isHomePage,
+  onNavClick,
+}) {
+  const baseClasses =
+    "relative group transition-all duration-300 ease-out font-medium";
+  const colorClasses = isActive
+    ? "text-blue-600 dark:text-blue-400"
+    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400";
+  const ctaClasses = cta
+    ? "px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white font-semibold shadow-lg hover:shadow-xl hover:shadow-blue-500/25 hover:scale-105 transform transition-all duration-300 border border-transparent hover:border-white/20"
+    : "";
+  const combinedClasses = `${baseClasses} ${colorClasses} ${ctaClasses}`;
+
+  const handleClick = (e) => {
+    if (onClick) {
+      e.preventDefault();
+      onClick(e);
+      return;
+    }
+    if (isHomePage && sectionId && onNavClick) {
+      onNavClick(sectionId, e);
+    }
+  };
+
+  if (onClick || (isHomePage && sectionId)) {
+    return (
+      <a
+        href={onClick ? "#" : `#${sectionId}`}
+        className={combinedClasses}
+        onClick={handleClick}
+      >
+        {children}
+        {!cta && (
+          <>
+            <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
+            <span className="absolute inset-0 -z-10 rounded-lg bg-blue-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-900/20"></span>
+          </>
+        )}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={to} className={combinedClasses}>
+      {children}
+      {!cta && (
+        <>
+          <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
+          <span className="absolute inset-0 -z-10 rounded-lg bg-blue-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-900/20"></span>
+        </>
+      )}
+    </Link>
+  );
+}
+
 // Navigation Menu Component
-function NavMenu({ setIsBookOpen }) {
+function NavMenu() {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
@@ -21,75 +85,23 @@ function NavMenu({ setIsBookOpen }) {
     }
   };
 
-  const NavItem = ({
-    to,
-    sectionId,
-    children,
-    isActive = false,
-    cta = false,
-    onClick,
-  }) => {
-    const baseClasses =
-      "relative group transition-all duration-300 ease-out font-medium";
-    const colorClasses = isActive
-      ? "text-blue-600 dark:text-blue-400"
-      : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400";
-    const ctaClasses = cta
-      ? "px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white font-semibold shadow-lg hover:shadow-xl hover:shadow-blue-500/25 hover:scale-105 transform transition-all duration-300 border border-transparent hover:border-white/20"
-      : "";
-    const combinedClasses = `${baseClasses} ${colorClasses} ${ctaClasses}`;
-
-    const handleClick = (e) => {
-      if (onClick) {
-        e.preventDefault();
-        onClick(e);
-        return;
-      }
-      if (isHomePage && sectionId) {
-        handleNavClick(sectionId, e);
-      }
-    };
-
-    if (onClick || (isHomePage && sectionId)) {
-      return (
-        <a
-          href={onClick ? "#" : `#${sectionId}`}
-          className={combinedClasses}
-          onClick={handleClick}
-        >
-          {children}
-          {!cta && (
-            <>
-              <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
-              <span className="absolute inset-0 -z-10 rounded-lg bg-blue-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-900/20"></span>
-            </>
-          )}
-        </a>
-      );
-    }
-
-    return (
-      <Link to={to} className={combinedClasses}>
-        {children}
-        {!cta && (
-          <>
-            <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
-            <span className="absolute inset-0 -z-10 rounded-lg bg-blue-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-blue-900/20"></span>
-          </>
-        )}
-      </Link>
-    );
-  };
-
   return (
     <div className="hidden gap-2 font-medium lg:flex xl:gap-4">
-      <NavItem to="/" sectionId="home" isActive={location.pathname === "/"}>
+      <NavItem
+        to="/"
+        sectionId="home"
+        isActive={location.pathname === "/"}
+        isHomePage={isHomePage}
+        onNavClick={handleNavClick}
+      >
         <span className="px-3 py-2">Home</span>
       </NavItem>
       <NavItem
         to="/#services"
         sectionId="services"
         isActive={location.pathname === "/" && location.hash === "#services"}
+        isHomePage={isHomePage}
+        onNavClick={handleNavClick}
       >
         <span className="px-3 py-2">Services</span>
       </NavItem>
@@ -97,6 +109,8 @@ function NavMenu({ setIsBookOpen }) {
         to="/about"
         sectionId="about"
         isActive={location.pathname === "/about"}
+        isHomePage={isHomePage}
+        onNavClick={handleNavClick}
       >
         <span className="px-3 py-2">About Us</span>
       </NavItem>
@@ -104,6 +118,8 @@ function NavMenu({ setIsBookOpen }) {
         to="/contact"
         sectionId="contact"
         isActive={location.pathname === "/contact"}
+        isHomePage={isHomePage}
+        onNavClick={handleNavClick}
       >
         <span className="px-3 py-2">Contact</span>
       </NavItem>
@@ -111,15 +127,17 @@ function NavMenu({ setIsBookOpen }) {
         to="/faq"
         sectionId="faq"
         isActive={location.pathname === "/faq"}
+        isHomePage={isHomePage}
+        onNavClick={handleNavClick}
       >
         <span className="px-3 py-2">FAQ's</span>
       </NavItem>
-      <Link
-        to="/admin/login"
+      <a
+        href={ADMIN_URL}
         className="group relative transform rounded-full border border-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 px-6 py-2.5 font-medium font-semibold text-white shadow-lg transition-all duration-300 ease-out hover:scale-105 hover:border-white/20 hover:shadow-xl hover:shadow-blue-500/25"
       >
         Dashboard
-      </Link>
+      </a>
     </div>
   );
 }
@@ -142,7 +160,9 @@ function MobileNavItem({ to, sectionId, children, onClick, icon }) {
       }
     }
     // Always call onClick to close menu
-    onClick && onClick();
+    if (onClick) {
+      onClick();
+    }
   };
 
   const baseClasses = `block w-full px-5 py-4 rounded-2xl font-medium transition-all duration-300 transform hover:scale-[1.02] ${
@@ -205,27 +225,24 @@ function MobileNavItem({ to, sectionId, children, onClick, icon }) {
 }
 
 export default function Navbar() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    // Initialize state from localStorage or system preference
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return savedTheme === "dark" || (!savedTheme && prefersDark);
+  });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
   const [isBookOpen, setIsBookOpen] = useState(false);
 
   useEffect(() => {
-    // Check for saved theme preference or default to light mode
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-      setIsDarkMode(true);
+    // Apply dark mode class on mount and state changes
+    if (isDarkMode) {
       document.documentElement.classList.add("dark");
     } else {
-      setIsDarkMode(false);
       document.documentElement.classList.remove("dark");
     }
-  }, []);
+  }, [isDarkMode]);
 
   useEffect(() => {
     // Handle scroll effect
@@ -297,7 +314,7 @@ export default function Navbar() {
 
             {/* Desktop Menu */}
             <div className="hidden items-center gap-8 lg:flex">
-              <NavMenu setIsBookOpen={setIsBookOpen} />
+              <NavMenu />
             </div>
 
             {/* Right Side Controls */}
@@ -484,14 +501,14 @@ export default function Navbar() {
             <div className="my-8 h-px w-full bg-gradient-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600"></div>
 
             {/* Admin Dashboard Button */}
-            <Link
-              to="/admin/login"
+            <a
+              href={ADMIN_URL}
               className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-700 px-6 py-4 text-center font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
               onClick={closeMobileMenu}
             >
               <span className="text-xl">🔐</span>
               <span>Admin Dashboard</span>
-            </Link>
+            </a>
 
             {/* Action Buttons */}
             <div className="space-y-4">

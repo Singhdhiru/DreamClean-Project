@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useReducer } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+} from "react";
 
 import { adminAPI } from "../../../shared/api";
 import { STORAGE_KEYS } from "../../../shared/constants";
@@ -124,7 +131,7 @@ export const AdminProvider = ({ children }) => {
   }, []);
 
   // Login function
-  const login = async (email, password) => {
+  const login = useCallback(async (email, password) => {
     try {
       dispatch({ type: ADMIN_ACTIONS.SET_LOADING, payload: true });
 
@@ -145,10 +152,10 @@ export const AdminProvider = ({ children }) => {
       });
       return { success: false, error: errorMessage };
     }
-  };
+  }, []);
 
   // Register function
-  const register = async (email, password) => {
+  const register = useCallback(async (email, password) => {
     try {
       dispatch({ type: ADMIN_ACTIONS.SET_LOADING, payload: true });
 
@@ -170,25 +177,28 @@ export const AdminProvider = ({ children }) => {
       });
       return { success: false, error: errorMessage };
     }
-  };
+  }, []);
 
   // Logout function
-  const logout = () => {
+  const logout = useCallback(() => {
     dispatch({ type: ADMIN_ACTIONS.LOGOUT });
-  };
+  }, []);
 
   // Clear error function
-  const clearError = () => {
+  const clearError = useCallback(() => {
     dispatch({ type: ADMIN_ACTIONS.CLEAR_ERROR });
-  };
+  }, []);
 
-  const value = {
-    ...state,
-    login,
-    register,
-    logout,
-    clearError,
-  };
+  const value = useMemo(
+    () => ({
+      ...state,
+      login,
+      register,
+      logout,
+      clearError,
+    }),
+    [state, login, register, logout, clearError]
+  );
 
   return (
     <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
