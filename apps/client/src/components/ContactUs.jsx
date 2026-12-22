@@ -1,4 +1,7 @@
 import config from "../config/env.js";
+import { telHref, whatsappHref } from "../utils/contactLinks.js";
+import EnquiryForm from "./EnquiryForm";
+import LocationMap from "./LocationMap";
 
 export default function ContactUs() {
   return (
@@ -7,9 +10,7 @@ export default function ContactUs() {
       <section className="px-4 py-16 text-center sm:px-6 sm:py-20 md:px-8 md:py-24 lg:px-10 xl:px-12">
         <div className="mx-auto max-w-4xl">
           <h1 className="mb-6 text-4xl font-bold sm:mb-8 sm:text-5xl md:text-6xl lg:text-7xl">
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Contact Us
-            </span>
+            <span className="text-blue-600 dark:text-blue-400">Contact Us</span>
           </h1>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-gray-600 sm:text-xl md:text-2xl dark:text-gray-300">
             Get in touch with us through any of these channels. We're here to
@@ -45,13 +46,13 @@ export default function ContactUs() {
                 </h3>
                 <div className="space-y-2">
                   <a
-                    href="tel:+918879184339"
+                    href={telHref(config.contact.phone.primary)}
                     className="block text-lg text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     {config.contact.phone.primary}
                   </a>
                   <a
-                    href="tel:+919867627730'"
+                    href={telHref(config.contact.phone.secondary)}
                     className="block text-lg text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     {config.contact.phone.secondary}
@@ -156,6 +157,17 @@ export default function ContactUs() {
         </div>
       </section>
 
+      {/* Enquiry Form + Map */}
+      <section
+        id="enquiry"
+        className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16 md:px-8 lg:px-10 xl:px-12"
+      >
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+          <EnquiryForm />
+          <LocationMap />
+        </div>
+      </section>
+
       {/* Social Media Section */}
       <section className="px-4 py-12 sm:px-6 sm:py-16 md:px-8 lg:px-10 xl:px-12">
         <div className="mx-auto max-w-4xl text-center">
@@ -227,7 +239,7 @@ export default function ContactUs() {
 
             {/* WhatsApp */}
             <a
-              href="https://wa.me/+918879184339"
+              href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
               className="group transform rounded-2xl border border-white/20 bg-white/80 p-6 shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-xl dark:border-gray-700/20 dark:bg-gray-800/80"

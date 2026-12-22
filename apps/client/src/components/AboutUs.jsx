@@ -1,11 +1,51 @@
+import { useState } from "react";
+
+import { Link } from "react-router-dom";
+
+import ourStoryImg from "../assets/images/about/our-story.webp";
+import ourTeamImg from "../assets/images/about/our-team.webp";
+import { useEditedSection } from "../hooks/useSiteContent";
+import BookNowModal from "./BookNowModal";
+import { RichText } from "./legal/LegalText";
+
+// Built-in "Our Story", shown until the admin saves an edited version. The
+// admin panel starts editing from the server's copy of this text in
+// apps/server/data/defaultSections.js, so keep the two in step.
+const ORIGINAL_STORY = {
+  heading: "Our Story",
+  body: `Founded in 2020, Dream Cleaners began with a simple mission: to provide reliable, professional cleaning services that make a real difference in people's lives. What started as a small team of dedicated professionals has grown into Mumbai's most trusted name in home care services.
+
+We understand that every home is unique, and every family has different needs. That's why we offer personalized solutions, from regular housekeeping to specialized care services, all delivered with the highest standards of professionalism and care.`,
+  imageAlt: "Happy family relaxing in their clean living room",
+};
+
 export default function AboutUs() {
+  const [isBookOpen, setIsBookOpen] = useState(false);
+  // Edited in the admin panel's "Our Story" section. Without its own photo,
+  // the edited story keeps the original one.
+  const story = useEditedSection("our-story") ?? ORIGINAL_STORY;
+  const storyImage = story.image || ourStoryImg;
+  const storyImageAlt =
+    story.imageAlt || (story.image ? story.heading : ORIGINAL_STORY.imageAlt);
+
+  // On the home page the contact form is a section below (#contact), so
+  // scroll to it like the navbar does; elsewhere (e.g. /about) the link
+  // goes to the /contact page.
+  const handleContactClick = (e) => {
+    const contactSection = document.getElementById("contact");
+    if (!contactSection) return;
+    e.preventDefault();
+    window.history.pushState(null, "", "#contact");
+    contactSection.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-blue-50 to-purple-50 px-10 py-20 dark:from-gray-900 dark:to-gray-800">
         <div className="mx-auto max-w-7xl text-center">
           <h1 className="mb-6 text-5xl font-bold md:text-6xl">
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="text-blue-600 dark:text-blue-400">
               About Dream Cleaners
             </span>
           </h1>
@@ -23,28 +63,21 @@ export default function AboutUs() {
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div className="space-y-6">
               <h2 className="text-4xl font-bold text-gray-800 dark:text-white">
-                Our Story
+                {story.heading}
               </h2>
-              <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-                Founded in 2020, Dream Cleaners began with a simple mission: to
-                provide reliable, professional cleaning services that make a
-                real difference in people's lives. What started as a small team
-                of dedicated professionals has grown into Mumbai's most trusted
-                name in home care services.
-              </p>
-              <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-                We understand that every home is unique, and every family has
-                different needs. That's why we offer personalized solutions,
-                from regular housekeeping to specialized care services, all
-                delivered with the highest standards of professionalism and
-                care.
-              </p>
+              <div className="space-y-6 text-lg leading-relaxed break-words text-gray-600 dark:text-gray-300">
+                <RichText text={story.body} />
+              </div>
             </div>
             <div className="relative">
               <div className="rounded-2xl bg-gradient-to-br from-blue-400 to-purple-400 p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                  alt="Professional cleaning team"
+                  src={storyImage}
+                  alt={storyImageAlt}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="h-96 w-full rounded-xl object-cover"
                 />
               </div>
@@ -91,10 +124,10 @@ export default function AboutUs() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-8 text-center shadow-lg">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100">
+            <div className="rounded-2xl bg-white p-8 text-center shadow-lg dark:bg-gray-700">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900">
                 <svg
-                  className="h-8 w-8 text-purple-600"
+                  className="h-8 w-8 text-purple-600 dark:text-purple-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -107,19 +140,19 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-4 text-xl font-semibold text-gray-800">
+              <h3 className="mb-4 text-xl font-semibold text-gray-800 dark:text-white">
                 Care & Compassion
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-300">
                 We treat every client like family, providing care with empathy,
                 understanding, and genuine concern for their well-being.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-8 text-center shadow-lg">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+            <div className="rounded-2xl bg-white p-8 text-center shadow-lg dark:bg-gray-700">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
                 <svg
-                  className="h-8 w-8 text-green-600"
+                  className="h-8 w-8 text-green-600 dark:text-green-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -132,10 +165,10 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-4 text-xl font-semibold text-gray-800">
+              <h3 className="mb-4 text-xl font-semibold text-gray-800 dark:text-white">
                 Excellence
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-300">
                 We strive for excellence in every task, continuously improving
                 our services and exceeding expectations.
               </p>
@@ -151,33 +184,37 @@ export default function AboutUs() {
             <div className="relative">
               <div className="rounded-2xl bg-gradient-to-br from-purple-400 to-blue-400 p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                  alt="Our professional team"
+                  src={ourTeamImg}
+                  alt="Our trained housekeeping staff in uniform"
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="h-96 w-full rounded-xl object-cover"
                 />
               </div>
             </div>
             <div className="space-y-6">
-              <h2 className="text-4xl font-bold text-gray-800">Our Team</h2>
-              <p className="text-lg leading-relaxed text-gray-600">
+              <h2 className="text-4xl font-bold text-gray-800 dark:text-white">Our Team</h2>
+              <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 Our team consists of highly trained, experienced professionals
                 who are passionate about what they do. Each member undergoes
                 rigorous training and background checks to ensure the highest
                 standards of service and safety.
               </p>
-              <p className="text-lg leading-relaxed text-gray-600">
+              <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 We believe in continuous learning and development, regularly
                 updating our team's skills and knowledge to provide the best
                 possible service to our clients.
               </p>
               <div className="grid grid-cols-2 gap-6 pt-4">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">100+</div>
-                  <div className="text-gray-600">Trained Professionals</div>
+                  <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">100+</div>
+                  <div className="text-gray-600 dark:text-gray-300">Trained Professionals</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-600">5+</div>
-                  <div className="text-gray-600">Years of Experience</div>
+                  <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">5+</div>
+                  <div className="text-gray-600 dark:text-gray-300">Years of Experience</div>
                 </div>
               </div>
             </div>
@@ -186,17 +223,17 @@ export default function AboutUs() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 px-10 py-20">
+      <section className="bg-gradient-to-br from-blue-50 to-purple-50 px-10 py-20 dark:from-gray-900 dark:to-gray-800">
         <div className="mx-auto max-w-7xl text-center">
-          <h2 className="mb-12 text-4xl font-bold text-gray-800">
+          <h2 className="mb-12 text-4xl font-bold text-gray-800 dark:text-white">
             Why Families Choose Us
           </h2>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <div className="p-6">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
                 <svg
-                  className="h-6 w-6 text-blue-600"
+                  className="h-6 w-6 text-blue-600 dark:text-blue-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -209,19 +246,19 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-gray-800">
+              <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white">
                 Verified Staff
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 All our professionals are thoroughly vetted and background
                 checked
               </p>
             </div>
 
             <div className="p-6">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900">
                 <svg
-                  className="h-6 w-6 text-purple-600"
+                  className="h-6 w-6 text-purple-600 dark:text-purple-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -234,18 +271,18 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-gray-800">
+              <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white">
                 24/7 Support
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 Round-the-clock customer support for all your needs
               </p>
             </div>
 
             <div className="p-6">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
                 <svg
-                  className="h-6 w-6 text-green-600"
+                  className="h-6 w-6 text-green-600 dark:text-green-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -258,18 +295,18 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-gray-800">
+              <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white">
                 Quality Guarantee
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 We guarantee satisfaction with all our services
               </p>
             </div>
 
             <div className="p-6">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900">
                 <svg
-                  className="h-6 w-6 text-orange-600"
+                  className="h-6 w-6 text-orange-600 dark:text-orange-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -282,10 +319,10 @@ export default function AboutUs() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-gray-800">
+              <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white">
                 Fast Service
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 Quick response times and efficient service delivery
               </p>
             </div>
@@ -304,15 +341,26 @@ export default function AboutUs() {
             their home care needs.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <button className="rounded-lg bg-white px-8 py-4 font-semibold text-blue-600 transition-colors duration-200 hover:bg-gray-100">
+            <button
+              type="button"
+              onClick={() => setIsBookOpen(true)}
+              className="rounded-lg bg-white px-8 py-4 font-semibold text-blue-600 transition-colors duration-200 hover:bg-gray-100"
+            >
               Book a Service
             </button>
-            <button className="rounded-lg border-2 border-white px-8 py-4 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-blue-600">
+            <Link
+              to="/contact"
+              onClick={handleContactClick}
+              className="rounded-lg border-2 border-white px-8 py-4 text-center font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-blue-600"
+            >
               Contact Us
-            </button>
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* Same booking form as the hero's "Book Now" */}
+      <BookNowModal isOpen={isBookOpen} onClose={() => setIsBookOpen(false)} />
     </div>
   );
 }

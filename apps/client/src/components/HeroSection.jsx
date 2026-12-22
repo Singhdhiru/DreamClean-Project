@@ -5,14 +5,15 @@ import config from "../config/env.js";
 import { LOCALITIES } from "../config/location.js";
 import AboutUs from "./AboutUs";
 import BookNowModal from "./BookNowModal";
-import ChatWidget from "./ChatWidget";
 import ContactUs from "./ContactUs";
 import FAQ from "./FAQ";
+import HeroCarousel from "./HeroCarousel";
 import Navbar from "./Navbar";
 import Services from "./Services";
 
 export default function HeroSection() {
-  const [showLearnMore, setShowLearnMore] = useState(false);
+  // "Learn More" toggle button is currently commented out in the JSX below.
+  const [showLearnMore] = useState(false);
   const [isBookOpen, setIsBookOpen] = useState(false);
   return (
     <div>
@@ -32,7 +33,7 @@ export default function HeroSection() {
                 <span className="absolute bottom-0 left-0 -z-10 h-2 w-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500 sm:h-3"></span>
               </span>{" "}
               in{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="text-blue-600 dark:text-blue-400">
                 {config.company.location}
               </span>
             </h1>
@@ -98,25 +99,8 @@ export default function HeroSection() {
             <div className="absolute -top-2 -right-2 h-48 w-48 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 opacity-20 blur-xl sm:-top-4 sm:-right-4 sm:h-72 sm:w-72"></div>
             <div className="absolute -bottom-2 -left-2 h-32 w-32 rounded-full bg-gradient-to-tr from-purple-400 to-blue-400 opacity-20 blur-xl sm:-bottom-4 sm:-left-4 sm:h-48 sm:w-48"></div>
 
-            {/* Main image container */}
-            <div className="border-gradient-to-r relative transform overflow-hidden rounded-xl border-2 from-blue-500 to-purple-500 shadow-2xl transition-transform duration-300 hover:scale-105 sm:rounded-2xl sm:border-4">
-              <img
-                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                alt="Professional Maid Service"
-                className="h-auto w-full object-cover"
-              />
-              {/* Overlay with service highlights */}
-              <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent p-4 sm:p-6">
-                <div className="text-white">
-                  <h3 className="mb-1 text-base font-semibold sm:mb-2 sm:text-lg">
-                    Professional Housekeeping
-                  </h3>
-                  <p className="text-xs opacity-90 sm:text-sm">
-                    Trained & Certified Staff
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* Banner + services slideshow */}
+            <HeroCarousel />
           </div>
         </div>
       </section>
@@ -128,7 +112,7 @@ export default function HeroSection() {
             <div className="mb-8 text-center sm:mb-12">
               <h2 className="mb-3 text-2xl font-bold text-gray-800 sm:mb-4 sm:text-3xl md:text-4xl dark:text-white">
                 Why Choose{" "}
-                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="text-blue-600 dark:text-blue-400">
                   {config.company.name}
                 </span>
                 ?
@@ -223,9 +207,7 @@ export default function HeroSection() {
             <div className="rounded-2xl bg-white p-6 shadow-lg sm:p-8 dark:bg-gray-800">
               <h3 className="mb-6 text-center text-2xl font-bold text-gray-800 sm:mb-8 sm:text-3xl dark:text-white">
                 How It{" "}
-                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Works
-                </span>
+                <span className="text-blue-600 dark:text-blue-400">Works</span>
               </h3>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
                 <div className="text-center">
@@ -283,9 +265,7 @@ export default function HeroSection() {
         <div className="group mb-6 transition-transform duration-300 hover:scale-105 sm:mb-0">
           <h2 className="mb-2 text-3xl font-bold sm:text-4xl">
             2,100
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              +
-            </span>
+            <span className="text-blue-600 dark:text-blue-400">+</span>
           </h2>
           <p className="text-sm font-medium text-gray-600 sm:text-base dark:text-gray-300">
             Certified Workers
@@ -294,9 +274,7 @@ export default function HeroSection() {
         <div className="group mb-6 transition-transform duration-300 hover:scale-105 sm:mb-0">
           <h2 className="mb-2 text-3xl font-bold sm:text-4xl">
             1,500
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              +
-            </span>
+            <span className="text-blue-600 dark:text-blue-400">+</span>
           </h2>
           <p className="text-sm font-medium text-gray-600 sm:text-base dark:text-gray-300">
             Happy Customers
@@ -305,9 +283,7 @@ export default function HeroSection() {
         <div className="group mb-6 transition-transform duration-300 hover:scale-105 sm:mb-0">
           <h2 className="mb-2 text-3xl font-bold sm:text-4xl">
             {LOCALITIES.length}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              +
-            </span>
+            <span className="text-blue-600 dark:text-blue-400">+</span>
           </h2>
           <p className="text-sm font-medium text-gray-600 sm:text-base dark:text-gray-300">
             Service Locations
@@ -320,13 +296,13 @@ export default function HeroSection() {
       {/* Services Section */}
       <section
         id="services"
-        className="bg-gradient-to-br from-blue-50 to-purple-50"
+        className="bg-gradient-to-b from-blue-50 via-slate-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950"
       >
         <Services />
       </section>
 
       {/* About Us Section */}
-      <section id="about" className="bg-white">
+      <section id="about" className="bg-white dark:bg-gray-900">
         <AboutUs />
       </section>
 
@@ -345,9 +321,6 @@ export default function HeroSection() {
 
       {/* Book Now Modal */}
       <BookNowModal isOpen={isBookOpen} onClose={() => setIsBookOpen(false)} />
-
-      {/* Live Chat Widget */}
-      <ChatWidget />
     </div>
   );
 }

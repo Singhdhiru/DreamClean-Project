@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-2xl font-bold text-transparent">
+            <div className="text-2xl font-bold text-blue-400">
               Dream Cleaners
             </div>
             <p className="leading-relaxed text-gray-300">
@@ -108,6 +108,14 @@ export default function Footer() {
                   className="text-gray-300 transition-colors duration-200 hover:text-white"
                 >
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/gallery"
+                  className="text-gray-300 transition-colors duration-200 hover:text-white"
+                >
+                  Gallery
                 </Link>
               </li>
               <li>
@@ -287,75 +295,33 @@ export default function Footer() {
 
       {/* Bottom Footer */}
       <div className="border-t border-gray-800">
-        <div className="mx-auto max-w-7xl px-10 py-6">
-          <div className="flex items-center justify-center">
-            <div className="text-center text-sm text-gray-400">
+        {/* Extra bottom/right padding keeps these links clear of the
+            floating Call and WhatsApp buttons. */}
+        <div className="mx-auto max-w-7xl px-10 pt-6 pb-36 sm:pr-24 sm:pb-6">
+          <div className="flex flex-col items-center justify-between gap-3 text-sm text-gray-400 sm:flex-row">
+            <div className="text-center">
               © 2025 Dream Cleaners Pvt. Ltd. All rights reserved.
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Trust Badges */}
-      <div className="bg-gray-800 py-4">
-        <div className="mx-auto max-w-7xl px-10">
-          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-gray-400">
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5 text-green-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>Verified Workers</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5 text-blue-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>24/7 Support</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5 text-purple-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>Instant Booking</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5 text-yellow-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>Money Back Guarantee</span>
-            </div>
+            <nav aria-label="Legal">
+              <ul className="flex gap-6">
+                <li>
+                  <Link
+                    to="/privacy-policy"
+                    className="transition-colors duration-200 hover:text-white"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/terms-and-conditions"
+                    className="transition-colors duration-200 hover:text-white"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

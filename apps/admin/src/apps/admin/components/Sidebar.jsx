@@ -1,6 +1,8 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import { BookOpen, BriefcaseBusiness, FileText, Images } from "lucide-react";
+
 import { ROUTES } from "../../../shared/constants";
 import { useAdmin } from "../context/AdminContext";
 
@@ -66,6 +68,48 @@ const Sidebar = () => {
         </svg>
       ),
     },
+    {
+      label: "Enquiries",
+      path: "/enquiries",
+      icon: (
+        <svg
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          />
+        </svg>
+      ),
+    },
+    // Website content the client can change
+    {
+      label: "Photos",
+      path: "/photos",
+      icon: <Images className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      label: "Services",
+      path: "/services",
+      icon: <BriefcaseBusiness className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      label: "Our Story",
+      shortLabel: "Story",
+      path: "/our-story",
+      icon: <BookOpen className="h-5 w-5" aria-hidden="true" />,
+    },
+    {
+      label: "Privacy & Terms",
+      shortLabel: "Legal",
+      path: "/pages",
+      icon: <FileText className="h-5 w-5" aria-hidden="true" />,
+    },
   ];
 
   const handleLogout = () => {
@@ -85,7 +129,7 @@ const Sidebar = () => {
         to={item.path}
         className={`group flex items-center transition-all duration-200 ${
           compact
-            ? "min-w-0 flex-1 flex-col gap-1 rounded-lg px-2 py-2 text-[11px] font-medium"
+            ? "min-w-16 flex-1 shrink-0 flex-col gap-1 rounded-lg px-2 py-2 text-[11px] font-medium"
             : "gap-3 rounded-xl px-4 py-3"
         } ${
           isActive
@@ -99,7 +143,7 @@ const Sidebar = () => {
           {item.icon}
         </span>
         <span className={compact ? "truncate" : "font-medium"}>
-          {item.label}
+          {compact ? (item.shortLabel ?? item.label) : item.label}
         </span>
       </Link>
     );
@@ -142,11 +186,12 @@ const Sidebar = () => {
       </aside>
 
       <nav className="fixed right-0 bottom-0 left-0 z-40 border-t border-gray-200 bg-white/95 px-2 py-2 shadow-2xl backdrop-blur lg:hidden dark:border-gray-700 dark:bg-gray-800/95">
-        <div className="mx-auto flex max-w-lg items-center gap-1">
+        {/* Scrolls sideways on narrow phones, where not every item fits. */}
+        <div className="mx-auto flex max-w-2xl [scrollbar-width:none] items-center gap-1 overflow-x-auto [&::-webkit-scrollbar]:hidden">
           {menuItems.map((item) => renderNavItem(item, true))}
           <button
             onClick={handleLogout}
-            className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium text-red-600 transition-colors hover:bg-red-50 dark:hover:bg-red-900/20"
+            className="flex min-w-16 flex-1 shrink-0 flex-col items-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium text-red-600 transition-colors hover:bg-red-50 dark:hover:bg-red-900/20"
           >
             <svg
               className="h-5 w-5 shrink-0"

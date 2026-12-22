@@ -10,7 +10,13 @@ import "./config/env.js";
 import { initSocket } from "./config/socket.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import enquiryRoutes from "./routes/enquiryRoutes.js";
+import galleryRoutes from "./routes/galleryRoutes.js";
 import maidRoutes from "./routes/maidRoutes.js";
+import mediaRoutes from "./routes/mediaRoutes.js";
+import pageRoutes from "./routes/pageRoutes.js";
+import sectionRoutes from "./routes/sectionRoutes.js";
+import serviceRoutes from "./routes/serviceRoutes.js";
 
 // Load environment configuration first
 
@@ -23,14 +29,16 @@ const server = http.createServer(app);
 initSocket(server);
 
 //* CONNECTION
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== "test") {
   connectDB();
 }
 
 //* GLOBAL MIDDLEWARE
 
 //* Body parsers
-app.use(express.json());
+// 300kb leaves room for long edited pages (Privacy Policy, Terms).
+// Photos are not JSON: they are read by their own routes.
+app.use(express.json({ limit: "300kb" }));
 app.use(express.urlencoded({ extended: true }));
 
 //* CORS (environment based)
@@ -62,6 +70,12 @@ app.get("/test/admin", (_req: Request, res: Response) => {
 //* ROUTES
 app.use("/api/maids", maidRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/media", mediaRoutes);
+app.use("/api/gallery", galleryRoutes);
+app.use("/api/services", serviceRoutes);
+app.use("/api/pages", pageRoutes);
+app.use("/api/sections", sectionRoutes);
 app.use("/api/admin", adminRoutes);
 
 //* HANDLER
@@ -73,7 +87,7 @@ app.use((req: Request, res: Response) => {
 });
 
 //* START
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== "test") {
   server.listen(PORT, "0.0.0.0", () => {
     console.log(`🚀 Server running in ${NODE_ENV} mode on port ${PORT}`);
   });
