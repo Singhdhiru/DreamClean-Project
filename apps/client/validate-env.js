@@ -36,6 +36,13 @@ const OPTIONAL_VARS = [
   "VITE_ENABLE_DARK_MODE",
   "VITE_ENABLE_BOOKING",
   "VITE_ENABLE_REGISTRATION",
+  "VITE_WHATSAPP_NUMBER",
+  "VITE_MAP_QUERY",
+  "VITE_LEGAL_ENTITY_NAME",
+  "VITE_GRIEVANCE_OFFICER_NAME",
+  "VITE_LEGAL_EMAIL",
+  "VITE_GSTIN",
+  "VITE_UDYAM_NUMBER",
 ];
 
 function loadEnvFile() {
@@ -99,7 +106,7 @@ function validateConfiguration() {
     try {
       new URL(envVars.VITE_API_BASE_URL);
       console.log("✅ VITE_API_BASE_URL: Valid URL format");
-    } catch (e) {
+    } catch {
       console.log("❌ VITE_API_BASE_URL: Invalid URL format");
       hasErrors = true;
     }

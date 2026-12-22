@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 
+import FloatingContactButtons from "../../../components/FloatingContactButtons";
 import Footer from "../../../components/Footer";
 
 const MainLayout = () => {
@@ -10,6 +11,8 @@ const MainLayout = () => {
       <Outlet />
       {/* Footer only appears on main site, not admin */}
       <Footer />
+      {/* WhatsApp + Call buttons on every page */}
+      <FloatingContactButtons />
     </div>
   );
 };

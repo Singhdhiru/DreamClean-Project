@@ -114,6 +114,9 @@ function NavMenu() {
       >
         <span className="px-3 py-2">About Us</span>
       </NavItem>
+      <NavItem to="/gallery" isActive={location.pathname === "/gallery"}>
+        <span className="px-3 py-2">Gallery</span>
+      </NavItem>
       <NavItem
         to="/contact"
         sectionId="contact"
@@ -228,7 +231,9 @@ export default function Navbar() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     // Initialize state from localStorage or system preference
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
     return savedTheme === "dark" || (!savedTheme && prefersDark);
   });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -302,7 +307,7 @@ export default function Navbar() {
                   <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-blue-400/20 to-purple-400/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                 </div>
                 <div className="hidden sm:block">
-                  <h1 className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-xl font-bold text-transparent sm:text-2xl md:text-3xl">
+                  <h1 className="text-xl font-bold text-blue-600 sm:text-2xl md:text-3xl dark:text-blue-400">
                     Dream Cleaners
                   </h1>
                   <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -419,7 +424,7 @@ export default function Navbar() {
                 className="h-10 w-10 rounded-xl object-contain shadow-lg"
               />
               <div>
-                <h2 className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+                <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400">
                   Menu
                 </h2>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -477,6 +482,10 @@ export default function Navbar() {
               icon="ℹ️"
             >
               About Us
+            </MobileNavItem>
+
+            <MobileNavItem to="/gallery" onClick={closeMobileMenu} icon="🖼️">
+              Gallery
             </MobileNavItem>
 
             <MobileNavItem

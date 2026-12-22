@@ -269,6 +269,7 @@ import { Link } from "react-router-dom";
 
 import config from "../config/env.js";
 import { LOCALITIES } from "../config/location.js";
+import ConsentNote from "./legal/ConsentNote";
 import Navbar from "./Navbar";
 
 // Get services from environment configuration but use full localities list
@@ -433,7 +434,7 @@ export default function RegisterMaid() {
                   />
                 </svg>
               </div>
-              <h1 className="mb-1 bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-lg font-bold text-transparent sm:mb-2 sm:text-xl md:text-2xl dark:from-white dark:to-gray-300">
+              <h1 className="mb-1 text-lg font-bold text-gray-900 sm:mb-2 sm:text-xl md:text-2xl dark:text-white">
                 {/* Smaller title */}
                 Join Our Team
               </h1>
@@ -1111,6 +1112,9 @@ export default function RegisterMaid() {
                   {/* Shine effect */}
                   <div className="group-hover:animate-shine absolute -inset-full top-0 z-5 block h-full w-1/2 -skew-x-12 transform bg-gradient-to-r from-transparent to-white opacity-20"></div>
                 </button>
+                <ConsentNote className="mt-3 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+                  Your Aadhaar number is used only to verify your identity.
+                </ConsentNote>
               </div>
 
               {/* Additional Info */}
