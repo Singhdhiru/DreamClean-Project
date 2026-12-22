@@ -1,0 +1,114 @@
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+
+name: Build and deploy Bun app to Azure VM - DreamClean-Project
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: dreamclean-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    permissions:
+      contents: read # This is required for actions/checkout
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build server
+        working-directory: apps/server
+        run: bun run build
+
+      - name: Run tests
+        working-directory: apps/server
+        env:
+          NODE_ENV: development
+          MONGO_URI: mongodb+srv://Dhiraj2002q:Dhiraj2002q@cluster0.clrcipt.mongodb.net/heir-maids-dev?retryWrites=true&w=majority&appName=Cluster0
+          JWT_SECRET: ci-test-secret
+          CORS_ORIGIN: http://localhost:5173,http://localhost:5174
+          ADMIN_CREDENTIALS_EMAIL: admin@heirmaids.com
+          ADMIN_CREDENTIALS_PASSWORD: HeirMaids@2024
+          ADMIN_ROLE: super-admin
+          ADMIN_ID: admin-123
+        run: bun test
+
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: bun-app
+          path: |
+            package.json
+            apps/server
+            bun.lock
+          if-no-files-found: error
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: read # This is required for actions/checkout
+
+    steps:
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: bun-app
+          path: .
+
+      - name: Copy app to Azure VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          port: ${{ secrets.AZURE_VM_PORT }}
+          username: ${{ secrets.AZURE_VM_USER }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          passphrase: ${{ secrets.AZURE_VM_SSH_PASSPHRASE }}
+          source: "package.json,apps/server,bun.lock"
+          target: ${{ secrets.AZURE_VM_APP_PATH }}
+
+      - name: Deploy on Azure VM
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          port: ${{ secrets.AZURE_VM_PORT }}
+          username: ${{ secrets.AZURE_VM_USER }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          passphrase: ${¸
+          script: |
+            set -e
+            cd "${{ secrets.AZURE_VM_APP_PATH }}"
+            bun install --frozen-lockfile
+            cd apps/server
+            bun run build
+
+            if command -v pm2 >/dev/null 2>&1; then
+              pm2 describe dreamclean-server >/dev/null 2>&1 && pm2 restart dreamclean-server --update-env || pm2 start "bun run start" --name dreamclean-server
+              pm2 save
+            else
+              pkill -f "bun run start" || true
+              nohup bun run start > /tmp/dreamclean-server.log 2>&1 &
+            fi

@@ -1,19 +1,69 @@
-version: '3.9'
-
 services:
-   heirmaids:
-      build: .
-      image: heirmaids-dev:latest
-      container_name: heirmaids-dev
-      command: bun run dev
-      volumes:
-         - .:/app
-         - /app/node_modules
+   mongo:
+      image: mongo:latest
+      container_name: heirmaids-mongo
       ports:
-         - '5173:5173' # frontend (Vite)
-         - '3000:3000' # backend (Express)
+         - "27017:27017"
+      volumes:
+         - mongo_data:/data/db
+      environment:
+         MONGO_INITDB_DATABASE: heir-maids-docker
+
+   server:
+      build:
+         context: .
+         dockerfile: Dockerfile
+      container_name: heirmaids-server
+      command: sh -c "cd apps/server && bun run start:docker"
+      volumes:
+         - ./apps/server:/app/apps/server
+         - /app/node_modules
+         - /app/apps/server/node_modules
+      ports:
+         - "4000:4000"
       environment:
          NODE_ENV: development
-      # For Vite HMR over Docker on Windows, add: CHOKIDAR_USEPOLLING=true
-      # environment:
-      #   - CHOKIDAR_USEPOLLING=true
+         PORT: 4000
+         MONGO_URI: mongodb://mongo:27017/heir-maids-docker
+         DATABASE_URL: mongodb://mongo:27017/heir-maids-docker
+      depends_on:
+         - mongo
+
+   client:
+      build:
+         context: .
+         dockerfile: Dockerfile
+      container_name: heirmaids-client
+      command: sh -c "cd apps/client && bun run dev --host"
+      volumes:
+         - ./apps/client:/app/apps/client
+         - /app/node_modules
+         - /app/apps/client/node_modules
+      ports:
+         - "5173:5173"
+      environment:
+         NODE_ENV: development
+         VITE_API_BASE_URL: http://localhost:4000
+      depends_on:
+         - server
+
+   admin:
+      build:
+         context: .
+         dockerfile: Dockerfile
+      container_name: heirmaids-admin
+      command: sh -c "cd apps/admin && bun run dev --host"
+      volumes:
+         - ./apps/admin:/app/apps/admin
+         - /app/node_modules
+         - /app/apps/admin/node_modules
+      ports:
+         - "5174:5174"
+      environment:
+         NODE_ENV: development
+         VITE_API_BASE_URL: http://localhost:4000
+      depends_on:
+         - server
+
+volumes:
+   mongo_data:

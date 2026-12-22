@@ -1,20 +1,41 @@
 {
-   "name": "ai-app",
-   "module": "index.ts",
-   "type": "module",
-   "private": true,
-   "scripts": {
-      "dev": "bun run index.ts",
-      "format": "prettier --write .",
-      "prepare-prod": "bun run scripts/prepare-production.js",
-      "deploy": "bash scripts/deploy.sh"
-   },
-   "devDependencies": {
-      "@types/bun": "latest",
-      "concurrently": "^9.2.1",
-      "prettier": "^3.6.2"
-   },
-   "peerDependencies": {
-      "typescript": "^5"
-   }
+  "name": "ai-app",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"bun run --cwd apps/server dev\" \"bun run --cwd apps/client dev\" \"bun run --cwd apps/admin dev\"",
+    "prepare-prod": "bun run scripts/prepare-production.js",
+    "deploy": "bash scripts/deploy.sh",
+    "prepare": "husky",
+    "lint": "turbo run lint",
+    "format": "prettier --write  \"**/*.{ts,tsx,js,jsx,json,md,mdx,css}\"",
+    "format:check": "prettier --check  \"**/*.{ts,tsx,js,jsx,json,md,mdx,css}\"",
+    "lint-staged": "lint-staged"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "typescript-eslint": "^8.54.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": "eslint --fix"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.71.1"
+  }
 }

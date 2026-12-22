@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Run lint-staged for code formatting
+bun run lint-staged
+
+# Run server tests
+echo "🧪 Running server tests..."
+cd apps/server && NODE_ENV=test bun test
+
+# Check if tests passed
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed! Commit aborted."
+  exit 1
+fi
+
+echo "✅ All tests passed! Proceeding with commit..."
